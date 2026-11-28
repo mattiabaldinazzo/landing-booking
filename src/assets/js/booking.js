@@ -238,7 +238,7 @@ function renderPanel() {
   let h = '';
   if (st.type === 'camera') {
     const rooms = D.camere.map((r) => {
-      const meta = r.prenotazione === 'camera_intera' ? `${r.personeMin}-${r.personeMax} · ${r.descrizione}` : `${r.capienza} · ${r.descrizione}`;
+      const meta = `${r.posti} · ${r.descrizione}`;
       return `<label class="bk-option bk-option--room"><input type="radio" name="bk-room" value="${esc(r.id)}"${r.id === f.roomId ? ' checked' : ''}>
         <img src="${esc(r.foto.src)}" alt="" loading="lazy" width="64" height="48">
         <span><span class="bk-option__name">${esc(r.nome)}</span><span class="bk-option__meta">${esc(meta)}</span></span>

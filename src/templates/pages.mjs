@@ -1,6 +1,6 @@
 // Pagine semplici: informativa privacy per lingua, pagina radice con scelta della lingua, 404.
 import { esc, t, langUrl, formatDate, LANG_ORDER } from './util.mjs';
-import { head, header, legalRow, scripts, csp } from './layout.mjs';
+import { head, header, scripts, csp, siteFooter } from './layout.mjs';
 
 export function renderPrivacy(ctx) {
   const { cfg, lang, base } = ctx;
@@ -38,11 +38,7 @@ ${header(ctx, page, nav)}
     </article>
   </div>
 </main>
-<footer class="footer bk-footer">
-  <div class="wrap">
-    ${legalRow(ctx, page)}
-  </div>
-</footer>
+${siteFooter(ctx, page)}
 ${scripts(ctx, page)}
 </body>
 </html>
@@ -133,11 +129,7 @@ ${header(ctx, page, nav)}
     </article>
   </div>
 </main>
-<footer class="footer bk-footer">
-  <div class="wrap">
-    ${legalRow(ctx, page)}
-  </div>
-</footer>
+${siteFooter(ctx, page)}
 ${scripts(ctx, page)}
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Parti comuni a tutte le pagine: <head>, testata con logo e selettore lingua, footer, contatti.
-import { esc, fmt, t, langUrl, absUrl, LANG_ORDER } from './util.mjs';
+import { esc, fmt, t, L, langUrl, absUrl, LANG_ORDER } from './util.mjs';
 
 // Content-Security-Policy: niente script esterni o inline, connessioni solo verso Apps Script
 export function csp(ctx) {
@@ -145,6 +145,35 @@ export function legalRow(ctx, page) {
         <a href="${base}${lang}/privacy/">${esc(t(ctx, 'footer.privacy'))}</a>
         <a class="credits-link" href="${base}${lang}/crediti/">${esc(t(ctx, 'footer.creditiRiga'))}</a>
       </div>`;
+}
+
+export function dateNum(ctx, iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat(t(ctx, 'meta.locale'), { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+// Stagioni di apertura: "Inverno dal 20/12/2026 al 06/04/2027"
+export function seasonsItems(ctx) {
+  return ctx.cfg.stagioni.map((s) => `<li>${s.nome ? `<strong>${esc(L(ctx, s.nome))}</strong> ` : ''}${esc(t(ctx, 'rifugio.apertoDal', { dal: dateNum(ctx, s.dal), al: dateNum(ctx, s.al) }))}</li>`).join('');
+}
+
+// Footer uguale su tutte le pagine: indirizzo, contatti come pulsanti bianchi, card di orari e stagione, riga legale
+export function siteFooter(ctx, page) {
+  const R = ctx.cfg.rifugio;
+  const hoursList = ctx.cfg.landing.orari.map((o) => `<dt>${esc(L(ctx, o.giorni))}</dt><dd>${esc(o.ore)}</dd>`).join('');
+  return `<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="grid grid--top site-footer__grid">
+      <div class="span-6">
+        <address class="footer__address">${esc(R.indirizzo.via)}, ${esc(R.indirizzo.localita)}</address>
+        ${contactButtons(ctx)}
+      </div>
+      <div class="card card--on-dark span-3 start-7"><h3>${esc(t(ctx, 'arrivare.orari'))}</h3><dl class="hours">${hoursList}</dl></div>
+      <div class="card card--on-dark span-3 start-10"><h3>${esc(t(ctx, 'arrivare.stagione'))}</h3><ul class="seasons">${seasonsItems(ctx)}</ul></div>
+    </div>
+    ${legalRow(ctx, page)}
+  </div>
+</footer>`;
 }
 
 // Dati per site.js (JSON non eseguibile, compatibile con la CSP)

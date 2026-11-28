@@ -1,7 +1,7 @@
 // Home del rifugio: una pagina per lingua (/it/, /en/, ...), raggiungibile dal logo.
 // Sezioni: apertura (descrizione e carosello), come arrivare, camere, cucina, rifugio, footer con contatti.
 import { esc, t, L, euro, formatNumber, langUrl } from './util.mjs';
-import { head, header, legalRow, scripts, icons, telHref, mapsUrl, contactButtons } from './layout.mjs';
+import { head, header, scripts, icons, telHref, mapsUrl, siteFooter, seasonsItems } from './layout.mjs';
 
 // Giorni della settimana in breve nella lingua della pagina, raggruppati: [1..6] -> "Lun–Sab", [0..6] -> "Lun–Dom"
 function daysLabel(ctx, giorni) {
@@ -18,11 +18,6 @@ function daysLabel(ctx, giorni) {
     if (g && pos(d) === pos(g[g.length - 1]) + 1) g.push(d); else groups.push([d]);
   });
   return groups.map((g) => (g.length > 2 ? `${name(g[0])}–${name(g[g.length - 1])}` : g.map(name).join(', '))).join(', ');
-}
-
-function dateNum(ctx, iso) {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Intl.DateTimeFormat(t(ctx, 'meta.locale'), { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
 // Carosello di foto: scorrimento a dito o trascinando, frecce sui bordi, pallini sotto
@@ -79,7 +74,7 @@ export function renderHome(ctx) {
             <thead><tr><th scope="col">${esc(t(ctx, 'orari.servizio'))}</th><th scope="col">${esc(t(ctx, 'orari.orario'))}</th></tr></thead>
             <tbody>${LD.orari.map((o) => `<tr><th scope="row">${esc(L(ctx, o.giorni))}</th><td>${esc(o.ore)}</td></tr>`).join('')}</tbody>
           </table>`;
-  const seasonsList = cfg.stagioni.map((s) => `<li>${s.nome ? `<strong>${esc(L(ctx, s.nome))}</strong> ` : ''}${esc(t(ctx, 'rifugio.apertoDal', { dal: dateNum(ctx, s.dal), al: dateNum(ctx, s.al) }))}</li>`).join('');
+  const seasonsList = seasonsItems(ctx);
 
   // --- Apertura: nome, descrizione e carosello di foto (nessun pulsante: la prenotazione e' nel menu)
   const hero = `<section class="home-hero" aria-labelledby="hero-h">
@@ -214,21 +209,7 @@ export function renderHome(ctx) {
     </div>
   </section>`;
 
-  // --- Footer: indirizzo, contatti come pulsanti bianchi, card di orari e stagione
-  const hoursList = LD.orari.map((o) => `<dt>${esc(L(ctx, o.giorni))}</dt><dd>${esc(o.ore)}</dd>`).join('');
-  const footer = `<footer class="site-footer" id="contact">
-  <div class="wrap">
-    <div class="grid grid--top site-footer__grid">
-      <div class="span-6">
-        <address class="footer__address">${esc(R.indirizzo.via)}, ${esc(R.indirizzo.localita)}</address>
-        ${contactButtons(ctx)}
-      </div>
-      <div class="card card--on-dark span-3 start-7"><h3>${esc(t(ctx, 'arrivare.orari'))}</h3><dl class="hours">${hoursList}</dl></div>
-      <div class="card card--on-dark span-3 start-10"><h3>${esc(t(ctx, 'arrivare.stagione'))}</h3><ul class="seasons">${seasonsList}</ul></div>
-    </div>
-    ${legalRow(ctx, page)}
-  </div>
-</footer>`;
+  const footer = siteFooter(ctx, page);
 
   // --- Pop-up (fuori stagione, sempre o tra due date): si configura in config.popup
   const PU = cfg.popup;

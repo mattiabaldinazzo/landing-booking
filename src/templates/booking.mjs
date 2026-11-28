@@ -1,7 +1,7 @@
 // Pagina di prenotazione (/it/prenota/): camere, pasti, tavolo fuori orario ed extra in una sola richiesta.
 // Il markup statico contiene struttura, etichette e messaggi; booking.js gestisce calendario, voci e invio.
 import { esc, t, L, langUrl } from './util.mjs';
-import { head, header, legalRow, scripts, contactButtons } from './layout.mjs';
+import { head, header, scripts, contactButtons, siteFooter } from './layout.mjs';
 
 export function bookingData(ctx) {
   const { cfg, lang, img, base } = ctx;
@@ -30,6 +30,7 @@ export function bookingData(ctx) {
     camere: M.camere.modalita === 'interno' ? cfg.camere.map((r) => ({
       id: r.id, prenotazione: r.prenotazione, capienza: r.capienza, personeMin: r.personeMin, personeMax: r.personeMax,
       prezzoPersonaNotte: r.prezzoPersonaNotte, nome: pickAll(r.nome), descrizione: pickAll(r.descrizione),
+      posti: r.prenotazione === 'camera_intera' ? t(ctx, 'camere.postiCamera', { min: r.personeMin, max: r.personeMax }) : t(ctx, 'camere.posti', { n: r.capienza }),
       foto: { src: base + img.src(r.foto[0].file, 480), alt: L(ctx, r.foto[0].alt) },
       promozioni: (r.promozioni || []).map((p) => ({ dal: p.dal, al: p.al, tipo: p.tipo, valore: p.valore, cumulabile: p.cumulabile, etichetta: L(ctx, p.etichetta) }))
     })) : [],
@@ -142,11 +143,7 @@ ${header(ctx, page, nav)}
   </div>
 </main>
 
-<footer class="footer bk-footer">
-  <div class="wrap">
-    ${legalRow(ctx, page)}
-  </div>
-</footer>
+${siteFooter(ctx, page)}
 <script type="application/json" id="bk-data">${JSON.stringify(bookingData(ctx)).replace(/</g, '\\u003c')}</script>
 ${scripts(ctx, page)}
 </body>
