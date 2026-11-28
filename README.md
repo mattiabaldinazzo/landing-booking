@@ -1,6 +1,6 @@
-# Landing e prenotazioni per rifugi e malghe
+# Landing e prenotazioni
 
-Template per creare, per ogni rifugio o malga, un sito statico multilingua su GitHub Pages con una pagina di prenotazione (camere, pasti, tavolo fuori orario, servizi extra). Le richieste arrivano in un Google Foglio privato del rifugio e partono via mail dall'account Gmail del rifugio. Costo di infrastruttura: zero.
+Template per creare un sito statico multilingua su GitHub Pages con una pagina di prenotazione (camere, pasti, tavolo fuori orario, servizi extra). Le richieste arrivano in un Google Foglio privato del rifugio e partono via mail dall'account Gmail del rifugio. Costo di infrastruttura: zero.
 
 Demo: https://mattiabaldinazzo.github.io/landing-booking/ (dati finti, prenotazione simulata: nessuna richiesta parte davvero).
 
