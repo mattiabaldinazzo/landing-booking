@@ -232,7 +232,7 @@ test('firma dei link: valida, manomessa, scaduta, azione cambiata', () => {
 });
 
 test('codice prenotazione: formato e prefisso', () => {
-  const code = Core.makeCode(Core.codePrefix('Rifugio Larici'), [0, 1, 2, 3, 4, 5, 6, 255]);
+  const code = Core.makeCode(Core.codePrefix('Rifugio Larici Finto'), [0, 1, 2, 3, 4, 5, 6, 255]);
   assert.match(code, /^LAR-[2-9A-Z]{4}-[2-9A-Z]{4}$/);
   assert.equal(Core.codePrefix('Malga Ölberg'), 'OLB');
 });

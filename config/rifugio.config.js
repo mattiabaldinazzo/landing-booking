@@ -1,5 +1,6 @@
 /*
-  Configurazione del rifugio di esempio (dati finti, per sviluppo e demo).
+  Configurazione del rifugio di esempio. TUTTI I DATI SONO INVENTATI (nome, luoghi, codici, contatti),
+  servono solo per sviluppo e demo. Le foto sono segnaposto con licenza libera (vedi content/foto/crediti.json).
 
   Per un nuovo cliente copia questo file e cambia i valori. La build lo valida:
   se manca un campo obbligatorio si ferma con un messaggio in italiano.
@@ -10,12 +11,12 @@
     le altre lingue sono facoltative: se manca una traduzione si usa l'italiano
     e la build lo segnala in console.
   - Prezzi in euro, numeri con il punto decimale (es. 42.5).
-  - Nessun segreto in questo file: chiavi e segreti stanno nelle proprieta'
+  - Nessun segreto in questo file: chiavi e segreti stanno nelle proprietà
     dello script Apps Script (vedi README).
 */
 module.exports = {
   sito: {
-    // URL pubblico del sito, senza barra finale. Con dominio proprio: "https://www.rifugiolarici.it"
+    // URL pubblico del sito, senza barra finale. Con dominio proprio: "https://www.nomerifugio.it"
     url: 'https://mattiabaldinazzo.github.io/landing-booking',
     // Percorso base: "/" con dominio proprio, "/<nome-repo>/" su github.io
     basePath: '/landing-booking/',
@@ -26,15 +27,16 @@ module.exports = {
   },
 
   rifugio: {
-    nome: 'Rifugio Larici',
+    nome: 'Rifugio Cima Esempio',
     tipo: 'rifugio', // rifugio | malga | agriturismo
-    indirizzo: { via: 'Sentiero dei Larici', localita: 'Val di Ciampedie', comune: 'Pozza di Fassa', provincia: 'TN' },
+    indirizzo: { via: 'Sentiero delle Marmotte', localita: 'Val Fittizia', comune: 'Borgo di Prova', provincia: 'XX' },
     quota: 2150,
-    coordinate: { lat: 46.4317, lng: 11.6942 },
-    cin: 'IT022250B4EXAMPLE0',
-    codiceRegionale: 'TN-RIF-0000',
+    // Coordinate del rifugio: servono per il link "Apri la mappa" (Google Maps). Qui un punto inventato.
+    coordinate: { lat: 46.4, lng: 11.6 },
+    cin: 'IT000XX0000000000', // finto: il CIN vero lo assegna il Ministero del Turismo
+    codiceRegionale: 'XX-000-0000', // finto
     telefono: '+39 000 000 0000',
-    mailGestore: 'gestore@rifugiolarici.example',
+    mailGestore: 'gestore@cimaesempio.example',
     whatsapp: '390000000000', // solo cifre, con prefisso internazionale, senza +
     fusoOrario: 'Europe/Rome'
   },
@@ -188,13 +190,13 @@ module.exports = {
 
   mail: {
     sogliaAvviso: 10, // mail rimaste sotto cui avvisare il gestore
-    brevo: { attivo: false, mittente: '' } // la chiave API va nelle proprieta' dello script
+    brevo: { attivo: false, mittente: '' } // la chiave API va nelle proprietà dello script
   },
 
   privacy: {
     giorniConservazione: 30, // giorni dopo la data di fine soggiorno o del pasto
-    titolare: 'Rifugio Larici di Mario Rossi', // ragione sociale del titolare del trattamento
-    sede: 'Sentiero dei Larici, Pozza di Fassa (TN)',
+    titolare: 'Rifugio Cima Esempio di Nome Cognome', // ragione sociale del titolare del trattamento (finta)
+    sede: 'Sentiero delle Marmotte, Borgo di Prova (XX)',
     piva: 'IT00000000000'
   },
 
@@ -206,42 +208,77 @@ module.exports = {
 
   // Testi della landing (italiano obbligatorio)
   landing: {
-    sottotitolo: {
-      it: 'Rifugio a 2.150 metri in Val di Ciampedie, aperto d\'estate e d\'inverno. Camere, cucina e un prato davanti.',
-      en: 'A mountain hut at 2,150 metres in Val di Ciampedie, open in summer and winter. Rooms, a kitchen and a meadow in front.',
-      de: 'Hütte auf 2.150 Metern im Val di Ciampedie, im Sommer und im Winter offen. Zimmer, Küche und eine Wiese davor.'
+    // Home: descrizione sotto il nome, sopra il carosello di foto
+    descrizione: {
+      it: 'Un rifugio a 2.150 metri, aperto d\'estate e d\'inverno. Dormi in camerata o in camera, mangi cucina di montagna e ti svegli con il prato davanti alla porta.',
+      en: 'A mountain hut at 2,150 metres, open in summer and winter. Sleep in the dormitory or a room, eat mountain food and wake up to the meadow outside the door.',
+      de: 'Eine Hütte auf 2.150 Metern, im Sommer und im Winter offen. Du schläfst im Lager oder im Zimmer, isst Bergküche und wachst mit der Wiese vor der Tür auf.'
     },
+    // Sezione "Rifugio"
     presentazione: {
-      it: 'Siamo in quattro, da tre stagioni. Cuciniamo con il burro della malga sotto, spegniamo il generatore alle 22 e alle 6 c\'è già il caffè sul fuoco.',
+      it: 'Siamo in quattro, da tre stagioni. Cuciniamo con il burro della malga qui sotto, spegniamo il generatore alle 22 e alle 6 c\'è già il caffè sul fuoco.',
       en: 'There are four of us, for three seasons now. We cook with butter from the dairy below, switch the generator off at 22:00 and by 6:00 the coffee is already on.',
       de: 'Wir sind zu viert, seit drei Saisonen. Wir kochen mit Butter von der Alm unten, schalten den Generator um 22 Uhr ab und um 6 Uhr steht der Kaffee schon auf dem Herd.'
     },
-    comeArrivare: [
-      { it: 'Da Vigo di Fassa con la funivia del Catinaccio, poi 40 minuti sul sentiero 540.', en: 'From Vigo di Fassa on the Catinaccio cable car, then 40 minutes on trail 540.', de: 'Von Vigo di Fassa mit der Catinaccio-Seilbahn, dann 40 Minuten auf Weg 540.' },
-      { it: 'A piedi da Pozza di Fassa: 2 ore e 30 sul sentiero 545, 900 metri di dislivello.', en: 'On foot from Pozza di Fassa: 2 hours 30 on trail 545, 900 metres of ascent.', de: 'Zu Fuß von Pozza di Fassa: 2 Stunden 30 auf Weg 545, 900 Höhenmeter.' },
-      { it: 'D\'inverno con le ciaspole dalla stazione a monte, 50 minuti.', en: 'In winter on snowshoes from the top station, 50 minutes.', de: 'Im Winter mit Schneeschuhen von der Bergstation, 50 Minuten.' }
-    ],
+    // Sezione "Come arrivare"
+    arrivo: {
+      descrizione: {
+        it: 'Il rifugio non si raggiunge in auto. Lasci la macchina al parcheggio di valle e sali a piedi, con la funivia o, d\'inverno, con le ciaspole.',
+        en: 'The hut cannot be reached by car. Leave the car at the valley car park and walk up, take the cable car or, in winter, go on snowshoes.',
+        de: 'Die Hütte ist nicht mit dem Auto erreichbar. Lass das Auto am Talparkplatz und geh zu Fuß, nimm die Seilbahn oder im Winter Schneeschuhe.'
+      },
+      percorsi: [
+        { it: 'Con la funivia di valle fino alla stazione a monte, poi 40 minuti sul sentiero A.', en: 'Take the valley cable car to the top station, then 40 minutes on trail A.', de: 'Mit der Talseilbahn zur Bergstation, dann 40 Minuten auf Weg A.' },
+        { it: 'A piedi dal parcheggio di valle: 2 ore e 30 sul sentiero B, 900 metri di dislivello.', en: 'On foot from the valley car park: 2 hours 30 on trail B, 900 metres of ascent.', de: 'Zu Fuß vom Talparkplatz: 2 Stunden 30 auf Weg B, 900 Höhenmeter.' },
+        { it: 'D\'inverno con le ciaspole dalla stazione a monte, 50 minuti.', en: 'In winter on snowshoes from the top station, 50 minutes.', de: 'Im Winter mit Schneeschuhen von der Bergstation, 50 Minuten.' }
+      ],
+      // Mappa scaricabile: metti il file in content/download/ e scrivi qui il nome (qualsiasi formato). null = nessun pulsante.
+      mappaScaricabile: 'mappa-sentieri.png'
+    },
+    // Orari del rifugio: mostrati nella sezione "Rifugio" e nel footer
     orari: [
       { giorni: { it: 'Colazione', en: 'Breakfast', de: 'Frühstück' }, ore: '7:00 – 9:00' },
       { giorni: { it: 'Cucina', en: 'Kitchen', de: 'Küche' }, ore: '12:00 – 14:30' },
       { giorni: { it: 'Cena', en: 'Dinner', de: 'Abendessen' }, ore: '19:00' },
       { giorni: { it: 'Silenzio', en: 'Quiet hours', de: 'Nachtruhe' }, ore: '22:00 – 6:00' }
     ],
+    // Sezione "Camere e prezzi"
+    camereDescrizione: {
+      it: 'Tre tipologie, dalla camerata alla camera da quattro. Si dorme nel legno, con coperte calde e il silenzio della montagna.',
+      en: 'Three room types, from the dormitory to the four-bed room. You sleep in wood, with warm blankets and the quiet of the mountain.',
+      de: 'Drei Zimmerarten, vom Lager bis zum Vierbettzimmer. Du schläfst in Holz, mit warmen Decken und der Ruhe der Berge.'
+    },
     regolamento: [
       { it: 'Porta il sacco lenzuolo per la camerata: è obbligatorio.', en: 'Bring a sleeping bag liner for the dormitory: it is required.', de: 'Bring einen Hüttenschlafsack für das Lager mit: er ist Pflicht.' },
       { it: 'Gli scarponi restano all\'ingresso, ci sono le ciabatte.', en: 'Boots stay at the entrance, slippers are provided.', de: 'Bergschuhe bleiben am Eingang, Hausschuhe gibt es.' },
       { it: 'Si paga in contanti o con carta, al rifugio.', en: 'Pay in cash or by card, at the hut.', de: 'Bezahlt wird bar oder mit Karte, auf der Hütte.' },
       { it: 'Disdici almeno 48 ore prima, con una mail o su WhatsApp.', en: 'Cancel at least 48 hours ahead, by email or WhatsApp.', de: 'Storniere mindestens 48 Stunden vorher, per Mail oder WhatsApp.' }
     ],
-    // Piatti mostrati nella landing (solo testo, prezzi indicativi)
-    menu: [
-      { nome: { it: 'Canederli ai funghi', en: 'Bread dumplings with mushrooms', de: 'Knödel mit Pilzen' }, prezzo: 14 },
-      { nome: { it: 'Polenta e formaggio', en: 'Polenta and cheese', de: 'Polenta mit Käse' }, prezzo: 13 },
-      { nome: { it: 'Kaiserschmarrn', en: 'Kaiserschmarrn', de: 'Kaiserschmarrn' }, prezzo: 11 },
-      { nome: { it: 'Strudel di mele', en: 'Apple strudel', de: 'Apfelstrudel' }, prezzo: 6 }
-    ],
+    // Sezione "In cucina"
+    cucina: {
+      descrizione: {
+        it: 'Cucina di montagna fatta qui: canederli, polenta, dolci della casa. Ingredienti delle malghe vicine.',
+        en: 'Mountain food made here: dumplings, polenta, home-made desserts. Ingredients from the nearby dairies.',
+        de: 'Bergküche aus eigener Hand: Knödel, Polenta, hausgemachte Süßspeisen. Zutaten von den Almen in der Nähe.'
+      },
+      // Menu con prezzi: attivo false per nasconderlo dalla sezione
+      menu: {
+        attivo: true,
+        piatti: [
+          { nome: { it: 'Canederli ai funghi', en: 'Bread dumplings with mushrooms', de: 'Knödel mit Pilzen' }, prezzo: 14 },
+          { nome: { it: 'Polenta e formaggio', en: 'Polenta and cheese', de: 'Polenta mit Käse' }, prezzo: 13 },
+          { nome: { it: 'Kaiserschmarrn', en: 'Kaiserschmarrn', de: 'Kaiserschmarrn' }, prezzo: 11 },
+          { nome: { it: 'Strudel di mele', en: 'Apple strudel', de: 'Apfelstrudel' }, prezzo: 6 }
+        ]
+      }
+    },
     foto: {
-      hero: { file: 'hero-baita-prato.jpg', alt: { it: 'Baita di legno in un prato dorato con le Dolomiti alle spalle', en: 'Wooden hut in a golden meadow with the Dolomites behind', de: 'Holzhütte auf einer goldenen Wiese vor den Dolomiten' } },
+      // Carosello della home: da 3 a 8 foto
+      galleria: [
+        { file: 'hero-baita-prato.jpg', alt: { it: 'Baita di legno in un prato dorato con le montagne alle spalle', en: 'Wooden hut in a golden meadow with mountains behind', de: 'Holzhütte auf einer goldenen Wiese vor den Bergen' } },
+        { file: 'alpe-prati.jpg', alt: { it: 'Altopiano di prati verdi con le montagne all\'orizzonte', en: 'Plateau of green meadows with mountains on the horizon', de: 'Hochebene mit grünen Wiesen und Bergen am Horizont' } },
+        { file: 'scarponi-fiori.jpg', alt: { it: 'Vecchi scarponi da montagna usati come vasi per fiori rosa', en: 'Old mountain boots used as pots for pink flowers', de: 'Alte Bergschuhe als Töpfe für rosa Blumen' } }
+      ],
       arrivo: { file: 'sentiero-prati.jpg', alt: { it: 'Sentiero tra i prati verso le baite sotto una parete di roccia', en: 'Trail through meadows towards the huts below a rock face', de: 'Weg durch Wiesen zu den Hütten unter einer Felswand' } },
       cucina: [
         { file: 'canederli.jpg', alt: { it: 'Canederli con funghi di bosco su un piatto bianco', en: 'Bread dumplings with forest mushrooms on a white plate', de: 'Knödel mit Waldpilzen auf weißem Teller' } },
@@ -251,8 +288,7 @@ module.exports = {
         { file: 'stube.jpg', alt: { it: 'Stube in legno con tavoli, sedie intagliate e finestre con tende rosse', en: 'Wooden parlour with tables, carved chairs and red-curtained windows', de: 'Holzstube mit Tischen, geschnitzten Stühlen und roten Vorhängen' } },
         { file: 'sala-finestra.jpg', alt: { it: 'Sala con tavolo lungo e una grande finestra sulla montagna', en: 'Room with a long table and a large window on the mountain', de: 'Raum mit langem Tisch und großem Fenster zum Berg' } }
       ],
-      chiusura: { file: 'scarponi-fiori.jpg', alt: { it: 'Vecchi scarponi da montagna usati come vasi per fiori rosa', en: 'Old mountain boots used as pots for pink flowers', de: 'Alte Bergschuhe als Töpfe für rosa Blumen' } },
-      prenota: { file: 'alpe-prati.jpg', alt: { it: 'Altopiano di prati verdi con le Dolomiti all\'orizzonte', en: 'Plateau of green meadows with the Dolomites on the horizon', de: 'Hochebene mit grünen Wiesen und den Dolomiten am Horizont' } }
+      prenota: { file: 'alpe-prati.jpg', alt: { it: 'Altopiano di prati verdi con le montagne all\'orizzonte', en: 'Plateau of green meadows with mountains on the horizon', de: 'Hochebene mit grünen Wiesen und Bergen am Horizont' } }
     }
   }
 };

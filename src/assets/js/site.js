@@ -2,9 +2,11 @@
   Script comune a tutte le pagine:
   - selettore della lingua (tastiera, ARIA, chiusura con Esc o tocco fuori);
   - scelta della lingua salvata nel localStorage (sempre dentro try/catch);
-  - alla prima visita propone la lingua del browser, se e' attiva e diversa da quella della pagina,
+  - alla prima visita propone la lingua del browser, se è attiva e diversa da quella della pagina,
     con una riga nella pagina (non copre nulla);
-  - avviso fuori stagione nell'hero.
+  - avviso fuori stagione;
+  - carosello di foto della home: scorrimento a dito (scroll-snap), frecce, pallini e frecce della tastiera.
+    Niente scorrimento automatico: si muove solo quando lo chiede il visitatore.
 */
 const html = document.documentElement;
 
@@ -110,9 +112,51 @@ function season(data) {
   el.hidden = false;
 }
 
+/* ---------------------------------------------------------------- carosello */
+function carousels() {
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector('.carousel__track');
+    const slides = [...track.children];
+    const dots = [...root.querySelectorAll('.carousel__dot')];
+    const prev = root.querySelector('[data-step="-1"]');
+    const next = root.querySelector('[data-step="1"]');
+    if (slides.length < 2) { root.querySelector('.carousel__ctrl')?.remove(); return; }
+    let current = 0;
+    const go = (i) => {
+      const n = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const mark = (i) => {
+      current = i;
+      dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      slides.forEach((s, k) => s.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+    // la foto visibile e' quella piu' vicina alla posizione dello scorrimento
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const w = track.clientWidth || 1;
+        mark(Math.round(track.scrollLeft / w));
+      });
+    }, { passive: true });
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.go)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    });
+    mark(0);
+  });
+}
+
 picker();
 rememberChoice();
 const data = readData();
 season(data);
 suggest(data);
+carousels();
 html.dataset.siteReady = '';

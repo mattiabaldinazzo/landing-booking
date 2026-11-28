@@ -12,7 +12,8 @@
       "rifugio": "Berghütte",
       "malga": "Alm",
       "agriturismo": "Bauernhof"
-    }
+    },
+    "home": "{nome}, Startseite"
   },
   "lingua": {
     "etichetta": "Sprache",
@@ -32,14 +33,15 @@
     "titolo": "{nome} im {localita}"
   },
   "arrivare": {
-    "titolo": "Anreise zur Hütte",
+    "titolo": "Anreise",
     "quota": "Höhe",
     "orari": "Zeiten",
     "mappa": "Karte öffnen",
     "chiamaci": "Ruf uns an",
     "accesso": "Zugang",
     "stagione": "Saison",
-    "periodo": "{dal} bis {al}"
+    "periodo": "{dal} bis {al}",
+    "scarica": "Wanderkarte herunterladen"
   },
   "camere": {
     "titolo": "Zimmer und Preise",
@@ -56,18 +58,21 @@
     "titolo": "In der Küche",
     "lato": "Tagesgerichte, Richtpreise.",
     "prenota": "Tisch buchen",
-    "tavolo": "Tisch außerhalb der Essenszeiten"
+    "tavolo": "Tisch außerhalb der Essenszeiten",
+    "orari": "Essenszeiten",
+    "menu": "Speisekarte"
   },
   "rifugio": {
     "titolo": "Die Hütte",
-    "chi": "Wer wir sind"
+    "chi": "Wer wir sind",
+    "orari": "Zeiten"
   },
   "regole": {
     "titolo": "Gut zu wissen"
   },
   "chiusura": {
     "titolo": "Platz buchen",
-    "riga": "Wähle die Daten: der Hüttenwirt antwortet innerhalb eines Tages per Mail."
+    "riga": "Wir antworten so schnell wie möglich."
   },
   "footer": {
     "cin": "CIN",
@@ -78,7 +83,8 @@
     "lingue": "Sprachen",
     "telefono": "Telefon",
     "whatsapp": "Schreib uns auf WhatsApp",
-    "mail": "Mail"
+    "mail": "Mail",
+    "chiama": "Anrufen"
   },
   "whatsapp": {
     "testo": "Hallo, ich hätte gern Informationen über die Hütte."
@@ -264,5 +270,11 @@
     "titolo": "Fotonachweis",
     "testo": "Die Fotos dieser Demo stammen von Wikimedia Commons, unter diesen Lizenzen.",
     "foto": "{file}: {autore}, {licenza}"
+  },
+  "carosello": {
+    "etichetta": "Fotos der Hütte",
+    "prec": "Vorheriges Foto",
+    "succ": "Nächstes Foto",
+    "foto": "Foto {n} von {tot}"
   }
 }

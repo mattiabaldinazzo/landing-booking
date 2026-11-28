@@ -109,7 +109,7 @@ test('conferma automatica entro la capienza: confermata, 1 mail al cliente, post
   const res = env.ctx.handleRequest_(payload([room(4)]));
   assert.equal(res.ok, true);
   assert.equal(res.outcome, 'confermata');
-  assert.match(res.code, /^LAR-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+  assert.match(res.code, /^[A-Z]{2,3}-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
   assert.equal(env.mails.length, 1);
   assert.match(env.mails[0].subject, new RegExp(res.code));
   assert.match(env.mails[0].htmlBody, /wa\.me/);

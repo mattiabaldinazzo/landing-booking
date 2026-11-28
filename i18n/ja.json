@@ -12,7 +12,8 @@
       "rifugio": "山小屋",
       "malga": "アルプの牧場",
       "agriturismo": "農家民宿"
-    }
+    },
+    "home": "{nome}、ホーム"
   },
   "lingua": {
     "etichetta": "言語",
@@ -32,14 +33,15 @@
     "titolo": "{localita}の{nome}"
   },
   "arrivare": {
-    "titolo": "山小屋へのアクセス",
+    "titolo": "アクセス",
     "quota": "標高",
     "orari": "時間",
     "mappa": "地図を開く",
     "chiamaci": "電話する",
     "accesso": "ルート",
     "stagione": "営業期間",
-    "periodo": "{dal}〜{al}"
+    "periodo": "{dal}〜{al}",
+    "scarica": "登山道マップをダウンロード"
   },
   "camere": {
     "titolo": "客室と料金",
@@ -56,18 +58,21 @@
     "titolo": "キッチン",
     "lato": "日替わりの料理。料金は目安です。",
     "prenota": "テーブルを予約",
-    "tavolo": "食事時間外のテーブル"
+    "tavolo": "食事時間外のテーブル",
+    "orari": "食事の時間",
+    "menu": "メニュー"
   },
   "rifugio": {
     "titolo": "山小屋",
-    "chi": "私たちについて"
+    "chi": "私たちについて",
+    "orari": "時間"
   },
   "regole": {
     "titolo": "ご案内"
   },
   "chiusura": {
     "titolo": "予約する",
-    "riga": "日程を選んでください。管理人が1日以内にメールで返信します。"
+    "riga": "できるだけ早く返信します。"
   },
   "footer": {
     "cin": "CIN",
@@ -78,7 +83,8 @@
     "lingue": "言語",
     "telefono": "電話",
     "whatsapp": "WhatsApp で連絡",
-    "mail": "メール"
+    "mail": "メール",
+    "chiama": "電話する"
   },
   "whatsapp": {
     "testo": "こんにちは。山小屋について教えてください。"
@@ -264,5 +270,11 @@
     "titolo": "写真クレジット",
     "testo": "このデモの写真は Wikimedia Commons のもので、以下のライセンスです。",
     "foto": "{file}：{autore}、{licenza}"
+  },
+  "carosello": {
+    "etichetta": "山小屋の写真",
+    "prec": "前の写真",
+    "succ": "次の写真",
+    "foto": "{tot} 枚中 {n} 枚目"
   }
 }

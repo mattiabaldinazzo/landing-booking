@@ -1,4 +1,4 @@
-// Parti comuni a tutte le pagine: <head>, testata con selettore lingua, footer, barra azioni.
+// Parti comuni a tutte le pagine: <head>, testata con logo e selettore lingua, footer, contatti.
 import { esc, fmt, t, langUrl, absUrl, LANG_ORDER } from './util.mjs';
 
 // Content-Security-Policy: niente script esterni o inline, connessioni solo verso Apps Script
@@ -27,7 +27,7 @@ export function head(ctx, page) {
   const canonical = absUrl(cfg, lang, page.path);
   const xdefault = absUrl(cfg, 'it', page.path);
   return `<!doctype html>
-<html lang="${lang}" data-type="place" data-radius="soft" data-buttons="solid" data-motion data-base="${esc(base)}" data-page="${esc(page.id)}">
+<html lang="${lang}" data-type="place" data-radius="round" data-buttons="pill" data-motion data-base="${esc(base)}" data-page="${esc(page.id)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,7 +43,7 @@ export function head(ctx, page) {
 <meta property="og:locale" content="${esc(t(ctx, 'meta.locale').replace('-', '_'))}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}${assets.favicon}" type="image/svg+xml">
-<meta name="theme-color" content="#efe9e0">
+<meta name="theme-color" content="#f4f1ec">
 <link rel="canonical" href="${esc(canonical)}">
 ${alt}
 <link rel="alternate" hreflang="x-default" href="${esc(xdefault)}">
@@ -54,10 +54,22 @@ ${page.preload || ''}
 </head>`;
 }
 
+/* ---------------------------------------------------------------- icone (SVG inline, nessun file esterno) */
+// Logo: montagna stilizzata (lo stesso disegno della favicon)
+export const MOUNTAIN_PATH = 'M2 26 L12.5 9 L17.5 17 L21 12 L30 26 Z';
+const logo = `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="${MOUNTAIN_PATH}" fill="currentColor"/><path d="M12.5 9 L15.2 13.4 L13.6 13 L12.2 14.6 L10.9 12.6 Z" fill="var(--bg)"/></svg>`;
 const globe = '<svg class="lp__globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.75 8h12.5M8 1.75c1.9 2 2.6 4 2.6 6.25S9.9 12.25 8 14.25M8 1.75C6.1 3.75 5.4 5.75 5.4 8s.7 4.25 2.6 6.25" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 const chev = '<svg class="lp__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const check = '<svg class="lp__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
+export const icons = {
+  map: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>',
+  phone: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  mail: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  // icona WhatsApp nei suoi colori
+  whatsapp: '<svg class="ic ic--wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M17.3 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>',
+  download: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
 
 // Pillola della lingua: icona mondo, codice, freccia; menu con i nomi nella lingua stessa
 export function langPicker(ctx, page) {
@@ -72,30 +84,50 @@ export function langPicker(ctx, page) {
     </div>`;
 }
 
+/*
+  Testata: logo (montagna, senza nome) a sinistra, voci al centro, poi il pulsante di prenotazione,
+  il selettore della lingua e, su telefono e tablet, l'icona del menu senza bordo.
+*/
 export function header(ctx, page, nav) {
   const { base, lang } = ctx;
   const home = `${base}${lang}/`;
-  const words = nav.map((n) => {
-    if (!n.cards) return `<div class="nav__item"><a class="nav__link" href="${n.href}">${esc(n.label)}</a></div>`;
-    return `<div class="nav__item">
-        <a class="nav__link" href="${n.href}">${esc(n.label)} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu"><div class="wrap grid">${n.cards}</div></div>
-      </div>`;
-  }).join('\n      ');
+  const words = nav.map((n) => `<div class="nav__item"><a class="nav__link" href="${n.href}">${esc(n.label)}</a></div>`).join('\n      ');
   return `<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">${esc(t(ctx, 'meta.skip'))}</a>
-    <a class="nav__logo" href="${home}"><span class="mark" data-mark="ring" aria-hidden="true"></span>${esc(ctx.cfg.rifugio.nome)}</a>
+    <a class="nav__logo" href="${home}" aria-label="${esc(t(ctx, 'meta.home', { nome: ctx.cfg.rifugio.nome }))}">${logo}</a>
     <nav class="nav__links" aria-label="${esc(t(ctx, 'meta.menu'))}">
       ${words}
     </nav>
-    ${langPicker(ctx, page)}
     <div class="nav__actions">
       <a class="btn btn--primary" href="${page.bookHref}">${esc(t(ctx, 'nav.prenota'))}</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="${esc(t(ctx, 'meta.menu'))}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    ${langPicker(ctx, page)}
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="${esc(t(ctx, 'meta.menu'))}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6.5h16M3 11h16M3 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </header>`;
+}
+
+/* ---------------------------------------------------------------- contatti */
+export function waLink(ctx) {
+  return `https://wa.me/${ctx.cfg.rifugio.whatsapp}?text=${encodeURIComponent(t(ctx, 'whatsapp.testo'))}`;
+}
+export function telHref(ctx) { return 'tel:' + ctx.cfg.rifugio.telefono.replace(/\s+/g, ''); }
+// Google Maps alle coordinate del rifugio (si apre l'app sul telefono)
+export function mapsUrl(ctx) {
+  const c = ctx.cfg.rifugio.coordinate;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.lat},${c.lng}`)}`;
+}
+
+// Pulsanti bianchi: mappa, chiamata, WhatsApp, mail
+export function contactButtons(ctx) {
+  const R = ctx.cfg.rifugio;
+  return `<ul class="contact-btns">
+        <li><a class="chip" href="${esc(mapsUrl(ctx))}" rel="noopener noreferrer">${icons.map}<span>${esc(t(ctx, 'arrivare.mappa'))}</span></a></li>
+        <li><a class="chip" href="${telHref(ctx)}">${icons.phone}<span>${esc(t(ctx, 'footer.chiama'))} ${esc(R.telefono)}</span></a></li>
+        <li><a class="chip" href="${esc(waLink(ctx))}" rel="noopener noreferrer">${icons.whatsapp}<span>${esc(t(ctx, 'footer.whatsapp'))}</span></a></li>
+        <li><a class="chip" href="mailto:${esc(R.mailGestore)}">${icons.mail}<span>${esc(t(ctx, 'footer.mail'))}</span></a></li>
+      </ul>`;
 }
 
 // Riga legale: CIN, codice regionale, lingue attive come link testuali, privacy, crediti
@@ -115,12 +147,6 @@ export function legalRow(ctx, page) {
       </div>`;
 }
 
-export function waLink(ctx) {
-  return `https://wa.me/${ctx.cfg.rifugio.whatsapp}?text=${encodeURIComponent(t(ctx, 'whatsapp.testo'))}`;
-}
-
-export function telHref(ctx) { return 'tel:' + ctx.cfg.rifugio.telefono.replace(/\s+/g, ''); }
-
 // Dati per site.js (JSON non eseguibile, compatibile con la CSP)
 function siteData(ctx) {
   const { cfg, lang, base, i18n } = ctx;
@@ -131,6 +157,7 @@ function siteData(ctx) {
     offSeason: pickL(cfg.avvisoFuoriStagione),
     reopen: t(ctx, 'stagione.riapre'),
     locale: t(ctx, 'meta.locale'),
+    carousel: { photo: t(ctx, 'carosello.foto') },
     suggest: Object.fromEntries(cfg.lingue.map((l) => [l, { text: i18n[l].lingua.proponi, go: i18n[l].lingua.vai }]))
   };
 }

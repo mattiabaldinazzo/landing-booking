@@ -4,23 +4,23 @@ var CONFIG = {
     "url": "https://mattiabaldinazzo.github.io/landing-booking"
   },
   "rifugio": {
-    "nome": "Rifugio Larici",
+    "nome": "Rifugio Cima Esempio",
     "tipo": "rifugio",
     "indirizzo": {
-      "via": "Sentiero dei Larici",
-      "localita": "Val di Ciampedie",
-      "comune": "Pozza di Fassa",
-      "provincia": "TN"
+      "via": "Sentiero delle Marmotte",
+      "localita": "Val Fittizia",
+      "comune": "Borgo di Prova",
+      "provincia": "XX"
     },
     "quota": 2150,
     "coordinate": {
-      "lat": 46.4317,
-      "lng": 11.6942
+      "lat": 46.4,
+      "lng": 11.6
     },
-    "cin": "IT022250B4EXAMPLE0",
-    "codiceRegionale": "TN-RIF-0000",
+    "cin": "IT000XX0000000000",
+    "codiceRegionale": "XX-000-0000",
     "telefono": "+39 000 000 0000",
-    "mailGestore": "gestore@rifugiolarici.example",
+    "mailGestore": "gestore@cimaesempio.example",
     "whatsapp": "390000000000",
     "fusoOrario": "Europe/Rome"
   },

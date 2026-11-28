@@ -42,6 +42,7 @@ Demo: https://mattiabaldinazzo.github.io/landing-booking/ (dati finti, prenotazi
 |---|---|
 | `config/` | `rifugio.config.js` (la config del cliente, con commenti) e `schema.js` (validazione in italiano) |
 | `content/foto/` | foto originali (JPEG, almeno 2000 px di lato lungo) e `crediti.json` |
+| `content/download/` | file scaricabili dal sito (es. la mappa dei sentieri) |
 | `i18n/` | stringhe dell'interfaccia e delle mail in 7 lingue |
 | `src/templates/` | template delle pagine |
 | `src/assets/` | CSS e JavaScript del sito |
@@ -89,7 +90,7 @@ Valida soltanto la configurazione.
 ### 1. Creare l'account Google del rifugio
 
 1. Apri https://accounts.google.com/signup in una finestra in incognito.
-2. Nome: il nome del rifugio (es. "Rifugio Larici"). Indirizzo: qualcosa come `rifugiolarici@gmail.com`.
+2. Nome: il nome del rifugio (es. "Rifugio Cima Esempio"). Indirizzo: qualcosa come `rifugiocimaesempio@gmail.com`.
 3. Password: lunga almeno 16 caratteri, generata da un gestore di password. Salvala nel tuo gestore di password solo fino alla consegna.
 4. Telefono di recupero: quello del proprietario del rifugio (non il tuo). Mail di recupero: una mail personale del proprietario.
 5. Dopo la creazione apri https://myaccount.google.com/security:
@@ -104,7 +105,7 @@ Il limite di invio di un account Gmail normale è di 100 destinatari al giorno (
 
 Con l'account del rifugio:
 
-1. Apri https://sheets.new. Rinomina il file "Prenotazioni Rifugio Larici" (nome del rifugio).
+1. Apri https://sheets.new. Rinomina il file "Prenotazioni Rifugio Cima Esempio" (nome del rifugio).
 2. File > Impostazioni:
    - Impostazioni internazionali: Italia.
    - Fuso orario: (GMT+01:00) Roma.
@@ -205,9 +206,9 @@ Poi in "Esegui il deployment" > "Gestisci deployment": per ciascuna delle due di
 5. Settings > Actions > General: "Workflow permissions" su "Read repository contents and packages permissions" (il workflow chiede da sé solo i permessi per Pages).
 6. Senza dominio: il sito è su `https://ACCOUNT-RIFUGIO.github.io/sito/`. In config: `sito.url: "https://ACCOUNT-RIFUGIO.github.io/sito"`, `sito.basePath: "/sito/"`, `sito.dominio: null`.
 
-**Dominio personalizzato** (es. `www.rifugiolarici.it`)
+**Dominio personalizzato** (es. `www.rifugiocimaesempio.it`)
 
-1. Verifica il dominio sull'account GitHub (protegge da chi prova a usarlo): foto profilo > Settings > Pages > "Add a domain" > scrivi `rifugiolarici.it` > GitHub mostra un record TXT. Aggiungilo nel DNS del dominio (pannello del registrar) e premi "Verify".
+1. Verifica il dominio sull'account GitHub (protegge da chi prova a usarlo): foto profilo > Settings > Pages > "Add a domain" > scrivi `rifugiocimaesempio.it` > GitHub mostra un record TXT. Aggiungilo nel DNS del dominio (pannello del registrar) e premi "Verify".
 2. Nel DNS del dominio:
 
    | Tipo | Nome | Valore |
@@ -223,8 +224,8 @@ Poi in "Esegui il deployment" > "Gestisci deployment": per ciascuna delle due di
    | AAAA | `@` | `2606:50c0:8003::153` |
 
    Elimina eventuali altri record A, AAAA o CNAME su `@` e `www`. TTL: quello predefinito.
-3. In config: `sito.url: "https://www.rifugiolarici.it"`, `sito.basePath: "/"`, `sito.dominio: "www.rifugiolarici.it"`. Fai push: la build crea il file `CNAME`.
-4. Nel repository: Settings > Pages > "Custom domain": `www.rifugiolarici.it` > Save. Attendi il controllo DNS (da pochi minuti a 24 ore).
+3. In config: `sito.url: "https://www.rifugiocimaesempio.it"`, `sito.basePath: "/"`, `sito.dominio: "www.rifugiocimaesempio.it"`. Fai push: la build crea il file `CNAME`.
+4. Nel repository: Settings > Pages > "Custom domain": `www.rifugiocimaesempio.it` > Save. Attendi il controllo DNS (da pochi minuti a 24 ore).
 5. Quando compare, spunta "Enforce HTTPS". Il certificato è gratuito e si rinnova da solo.
 6. Fai build e `clasp push` di nuovo (i link delle mail usano `sito.url`) e crea una nuova versione delle due distribuzioni.
 
@@ -238,7 +239,8 @@ Poi in "Esegui il deployment" > "Gestisci deployment": per ciascuna delle due di
    - `moduli`: camere (`interno`, `redirect_cai`, `off`), ristorazione, extra, disponibilità visibile, stima del prezzo, conferma `automatica` o `manuale`, lista d'attesa.
    - `camere`, `extra`, `ristorazione`: prezzi, capienze, fasce orarie, promozioni.
    - `privacy`: titolare, sede, partita IVA, giorni di conservazione.
-   - `landing`: testi e foto.
+   - `landing`: testi e foto. Il menu con i prezzi della sezione "In cucina" si spegne con `landing.cucina.menu.attivo: false`. Il carosello della home usa `landing.foto.galleria` (da 3 a 8 foto).
+   - Mappa scaricabile: metti il file in `content/download/` (qualsiasi formato: PDF, PNG, GPX...) e scrivi il nome in `landing.arrivo.mappaScaricabile`. Il pulsante "Scarica la mappa dei sentieri" fa partire il download. `null` toglie il pulsante.
 3. Testi in più lingue: scrivi l'italiano, traduci con l'AI e incolla le traduzioni nelle chiavi `en`, `de`... Se manca una traduzione il sito mostra l'italiano e la build lo elenca in console.
 4. Foto: mettile in `content/foto/` (JPEG, almeno 2000 px sul lato lungo, nomi con lettere minuscole, cifre e trattini). Se le foto sono del rifugio, svuota `content/foto/crediti.json` (`[]`) oppure indica l'autore. La build le converte in WebP in più larghezze, sotto il peso di `sito.immagini.pesoMaxKb`.
 5. Informativa privacy: il modello in `i18n/*.json` (sezione `privacy`) va fatto verificare dal consulente del rifugio. Il titolare è il rifugio.

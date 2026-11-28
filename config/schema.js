@@ -59,7 +59,7 @@ function validate(cfg, opts = {}) {
   // sito
   req('sito.url', (v) => /^https:\/\/[^\s/]+(\/[^\s]*)?$/.test(v) && !v.endsWith('/'), 'deve iniziare con https:// e non finire con /');
   req('sito.basePath', (v) => /^\/([a-z0-9._-]+\/)*$/i.test(v), 'deve iniziare e finire con / (es. "/" oppure "/nome-repo/")');
-  if (cfg.sito && cfg.sito.dominio != null && !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(cfg.sito.dominio)) fail('sito.dominio', 'dominio non valido (es. www.rifugiolarici.it) oppure null');
+  if (cfg.sito && cfg.sito.dominio != null && !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(cfg.sito.dominio)) fail('sito.dominio', 'dominio non valido (es. www.rifugiocimaesempio.it) oppure null');
   if (cfg.sito && cfg.sito.dominio && cfg.sito.basePath !== '/') fail('sito.basePath', 'con un dominio personalizzato deve essere "/"');
   req('sito.immagini.pesoMaxKb', int(30, 1000), 'numero intero tra 30 e 1000');
   req('sito.immagini.larghezze', (v) => Array.isArray(v) && v.length > 0 && v.every(int(200, 3000)), 'elenco di larghezze in pixel tra 200 e 3000');
@@ -211,16 +211,28 @@ function validate(cfg, opts = {}) {
 
   // landing
   const L = cfg.landing || {};
-  text('landing.sottotitolo', L.sottotitolo);
+  text('landing.descrizione', L.descrizione);
   text('landing.presentazione', L.presentazione);
-  if (!Array.isArray(L.comeArrivare) || !L.comeArrivare.length) fail('landing.comeArrivare', 'serve almeno un percorso');
-  else L.comeArrivare.forEach((t, i) => text(`landing.comeArrivare.${i}`, t));
+  const A = L.arrivo || {};
+  text('landing.arrivo.descrizione', A.descrizione);
+  if (!Array.isArray(A.percorsi) || !A.percorsi.length) fail('landing.arrivo.percorsi', 'serve almeno un percorso');
+  else A.percorsi.forEach((t, i) => text(`landing.arrivo.percorsi.${i}`, t));
+  if (A.mappaScaricabile != null) {
+    if (!/^[a-z0-9._-]+\.[a-z0-9]{2,5}$/i.test(A.mappaScaricabile)) fail('landing.arrivo.mappaScaricabile', 'nome file non valido (lettere, cifre, - e _) oppure null');
+    else if (opts.downloadDir && !fs.existsSync(path.join(opts.downloadDir, A.mappaScaricabile))) fail('landing.arrivo.mappaScaricabile', `il file content/download/${A.mappaScaricabile} non esiste`);
+  }
   if (!Array.isArray(L.orari)) fail('landing.orari', 'elenco di orari');
   else L.orari.forEach((o, i) => { text(`landing.orari.${i}.giorni`, o.giorni); if (!str(o.ore)) fail(`landing.orari.${i}.ore`, 'testo non vuoto'); });
+  text('landing.camereDescrizione', L.camereDescrizione);
   (L.regolamento || []).forEach((t, i) => text(`landing.regolamento.${i}`, t));
-  (L.menu || []).forEach((m, i) => { text(`landing.menu.${i}.nome`, m.nome); if (!(typeof m.prezzo === 'number' && m.prezzo >= 0)) fail(`landing.menu.${i}.prezzo`, 'prezzo in euro'); });
+  const C = L.cucina || {};
+  text('landing.cucina.descrizione', C.descrizione);
+  if (!C.menu || typeof C.menu.attivo !== 'boolean') fail('landing.cucina.menu.attivo', 'true o false');
+  else (C.menu.piatti || []).forEach((m, i) => { text(`landing.cucina.menu.piatti.${i}.nome`, m.nome); if (!(typeof m.prezzo === 'number' && m.prezzo >= 0)) fail(`landing.cucina.menu.piatti.${i}.prezzo`, 'prezzo in euro'); });
   const F = L.foto || {};
-  ['hero', 'arrivo', 'chiusura', 'prenota'].forEach((k) => photo(`landing.foto.${k}`, F[k]));
+  ['arrivo', 'prenota'].forEach((k) => photo(`landing.foto.${k}`, F[k]));
+  if (!Array.isArray(F.galleria) || F.galleria.length < 3 || F.galleria.length > 8) fail('landing.foto.galleria', 'servono da 3 a 8 foto per il carosello');
+  else F.galleria.forEach((f, i) => photo(`landing.foto.galleria.${i}`, f));
   if (!Array.isArray(F.cucina) || F.cucina.length !== 2) fail('landing.foto.cucina', 'servono esattamente 2 foto');
   else F.cucina.forEach((f, i) => photo(`landing.foto.cucina.${i}`, f));
   if (!Array.isArray(F.rifugio) || F.rifugio.length !== 2) fail('landing.foto.rifugio', 'servono esattamente 2 foto');

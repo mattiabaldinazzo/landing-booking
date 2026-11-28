@@ -12,7 +12,8 @@
       "rifugio": "Refugio",
       "malga": "Granja alpina",
       "agriturismo": "Agroturismo"
-    }
+    },
+    "home": "{nome}, inicio"
   },
   "lingua": {
     "etichetta": "Idioma",
@@ -32,14 +33,15 @@
     "titolo": "{nome} en {localita}"
   },
   "arrivare": {
-    "titolo": "Cómo llegar al refugio",
+    "titolo": "Cómo llegar",
     "quota": "Altitud",
     "orari": "Horarios",
     "mappa": "Abrir el mapa",
     "chiamaci": "Llámanos",
     "accesso": "Acceso",
     "stagione": "Temporada",
-    "periodo": "del {dal} al {al}"
+    "periodo": "del {dal} al {al}",
+    "scarica": "Descargar el mapa de senderos"
   },
   "camere": {
     "titolo": "Habitaciones y precios",
@@ -56,18 +58,21 @@
     "titolo": "En la cocina",
     "lato": "Platos del día, precios orientativos.",
     "prenota": "Reservar mesa",
-    "tavolo": "Mesa fuera de horario"
+    "tavolo": "Mesa fuera de horario",
+    "orari": "Horario de comidas",
+    "menu": "Menú"
   },
   "rifugio": {
     "titolo": "El refugio",
-    "chi": "Quiénes somos"
+    "chi": "Quiénes somos",
+    "orari": "Horarios"
   },
   "regole": {
     "titolo": "Para saber"
   },
   "chiusura": {
     "titolo": "Reservar plaza",
-    "riga": "Elige las fechas: el guarda responde por correo en un día."
+    "riga": "Os responderemos lo antes posible."
   },
   "footer": {
     "cin": "CIN",
@@ -78,7 +83,8 @@
     "lingue": "Idiomas",
     "telefono": "Teléfono",
     "whatsapp": "Escríbenos por WhatsApp",
-    "mail": "Correo"
+    "mail": "Correo",
+    "chiama": "Llamar"
   },
   "whatsapp": {
     "testo": "Hola, quisiera información sobre el refugio."
@@ -264,5 +270,11 @@
     "titolo": "Créditos de las fotos",
     "testo": "Las fotos de esta demo vienen de Wikimedia Commons, con estas licencias.",
     "foto": "{file}: {autore}, {licenza}"
+  },
+  "carosello": {
+    "etichetta": "Fotos del refugio",
+    "prec": "Foto anterior",
+    "succ": "Foto siguiente",
+    "foto": "Foto {n} de {tot}"
   }
 }

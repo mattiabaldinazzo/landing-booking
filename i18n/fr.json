@@ -12,7 +12,8 @@
       "rifugio": "Refuge",
       "malga": "Alpage",
       "agriturismo": "Ferme-auberge"
-    }
+    },
+    "home": "{nome}, accueil"
   },
   "lingua": {
     "etichetta": "Langue",
@@ -32,14 +33,15 @@
     "titolo": "{nome} en {localita}"
   },
   "arrivare": {
-    "titolo": "Venir au refuge",
+    "titolo": "Comment venir",
     "quota": "Altitude",
     "orari": "Horaires",
     "mappa": "Ouvrir la carte",
     "chiamaci": "Appelez-nous",
     "accesso": "Accès",
     "stagione": "Saison",
-    "periodo": "du {dal} au {al}"
+    "periodo": "du {dal} au {al}",
+    "scarica": "Télécharger la carte des sentiers"
   },
   "camere": {
     "titolo": "Chambres et prix",
@@ -56,18 +58,21 @@
     "titolo": "En cuisine",
     "lato": "Plats du jour, prix indicatifs.",
     "prenota": "Réserver une table",
-    "tavolo": "Table hors des heures de repas"
+    "tavolo": "Table hors des heures de repas",
+    "orari": "Horaires des repas",
+    "menu": "Menu"
   },
   "rifugio": {
     "titolo": "Le refuge",
-    "chi": "Qui sommes-nous"
+    "chi": "Qui sommes-nous",
+    "orari": "Horaires"
   },
   "regole": {
     "titolo": "Bon à savoir"
   },
   "chiusura": {
     "titolo": "Réserver une place",
-    "riga": "Choisissez vos dates : le gardien répond par e-mail sous un jour."
+    "riga": "Nous vous répondrons dès que possible."
   },
   "footer": {
     "cin": "CIN",
@@ -78,7 +83,8 @@
     "lingue": "Langues",
     "telefono": "Téléphone",
     "whatsapp": "Écrivez-nous sur WhatsApp",
-    "mail": "E-mail"
+    "mail": "E-mail",
+    "chiama": "Appeler"
   },
   "whatsapp": {
     "testo": "Bonjour, je voudrais des informations sur le refuge."
@@ -264,5 +270,11 @@
     "titolo": "Crédits photos",
     "testo": "Les photos de cette démo viennent de Wikimedia Commons, sous ces licences.",
     "foto": "{file} : {autore}, {licenza}"
+  },
+  "carosello": {
+    "etichetta": "Photos du refuge",
+    "prec": "Photo précédente",
+    "succ": "Photo suivante",
+    "foto": "Photo {n} sur {tot}"
   }
 }

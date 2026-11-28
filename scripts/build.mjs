@@ -24,6 +24,7 @@ import { renderHome } from '../src/templates/home.mjs';
 import { renderBooking } from '../src/templates/booking.mjs';
 import { renderPrivacy, renderCredits, renderRoot, render404 } from '../src/templates/pages.mjs';
 import { esc } from '../src/templates/util.mjs';
+import { MOUNTAIN_PATH } from '../src/templates/layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -48,7 +49,7 @@ for (const l of LANGS) {
   const f = path.join(ROOT, 'i18n', `${l}.json`);
   try { i18n[l] = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { fail([`i18n/${l}.json non leggibile: ${e.message}`]); }
 }
-const result = validate(cfg, { fotoDir: path.join(ROOT, 'content/foto'), i18n });
+const result = validate(cfg, { fotoDir: path.join(ROOT, 'content/foto'), downloadDir: path.join(ROOT, 'content/download'), i18n });
 if (result.warnings.length) {
   console.warn(`Testi da tradurre (${result.warnings.length}), per ora mostro l'italiano:`);
   for (const w of result.warnings) console.warn(`  - ${w}`);
@@ -84,13 +85,20 @@ const pipeline = await createImagePipeline({
   maxKb: cfg.sito.immagini.pesoMaxKb
 });
 const F = cfg.landing.foto;
-const photoFiles = new Set([F.hero, F.arrivo, F.chiusura, F.prenota, ...F.cucina, ...F.rifugio].map((p) => p.file));
+const photoFiles = new Set([...F.galleria, F.arrivo, F.prenota, ...F.cucina, ...F.rifugio].map((p) => p.file));
 for (const r of cfg.camere || []) for (const f of r.foto) photoFiles.add(f.file);
 const photos = {};
 process.stdout.write('Immagini: ');
 for (const f of photoFiles) { photos[f] = await pipeline.processFile(f); process.stdout.write('.'); }
 console.log(` ${photoFiles.size} foto.`);
-await pipeline.share(F.hero.file, path.join(DIST, 'share.jpg'));
+await pipeline.share(F.galleria[0].file, path.join(DIST, 'share.jpg'));
+
+// File da scaricare (es. la mappa dei sentieri): content/download/ copiato in dist/download/
+const DL_SRC = path.join(ROOT, 'content/download');
+if (fs.existsSync(DL_SRC)) {
+  fs.mkdirSync(path.join(DIST, 'download'), { recursive: true });
+  for (const f of fs.readdirSync(DL_SRC)) if (!f.startsWith('.')) fs.copyFileSync(path.join(DL_SRC, f), path.join(DIST, 'download', f));
+}
 
 // Helper per i template: <img> con srcset, larghezza e altezza (niente spostamenti di layout)
 const img = {
@@ -151,8 +159,8 @@ for (const f of kitFiles) {
 for (const f of ['head.js', 'site.js', 'root.js']) fs.copyFileSync(path.join(ROOT, 'src/assets/js', f), path.join(OUT_ASSETS, f));
 fs.writeFileSync(path.join(OUT_ASSETS, 'booking.js'), `${read('shared/core.js')}\n${read('src/assets/js/booking.js')}`);
 
-// Favicon: il segno "ring" del kit nel colore dell'inchiostro
-fs.writeFileSync(path.join(OUT_ASSETS, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#22261f" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg>');
+// Favicon: la montagna stilizzata del logo, bianca su verde
+fs.writeFileSync(path.join(OUT_ASSETS, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2e5b44"/><path fill="#ffffff" d="${MOUNTAIN_PATH}"/></svg>`);
 
 const assets = {
   siteCss: `${ASSET_DIR}/site.css`,

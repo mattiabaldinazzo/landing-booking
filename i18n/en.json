@@ -12,7 +12,8 @@
       "rifugio": "Mountain hut",
       "malga": "Alpine dairy farm",
       "agriturismo": "Farm stay"
-    }
+    },
+    "home": "{nome}, home page"
   },
   "lingua": {
     "etichetta": "Language",
@@ -32,14 +33,15 @@
     "titolo": "{nome} in {localita}"
   },
   "arrivare": {
-    "titolo": "Getting to the hut",
+    "titolo": "Getting here",
     "quota": "Altitude",
     "orari": "Hours",
     "mappa": "Open the map",
     "chiamaci": "Call us",
     "accesso": "Access",
     "stagione": "Season",
-    "periodo": "{dal} to {al}"
+    "periodo": "{dal} to {al}",
+    "scarica": "Download the trail map"
   },
   "camere": {
     "titolo": "Rooms and prices",
@@ -56,18 +58,21 @@
     "titolo": "In the kitchen",
     "lato": "Dishes of the day, indicative prices.",
     "prenota": "Book a table",
-    "tavolo": "Table outside meal times"
+    "tavolo": "Table outside meal times",
+    "orari": "Meal times",
+    "menu": "Menu"
   },
   "rifugio": {
     "titolo": "The hut",
-    "chi": "Who we are"
+    "chi": "Who we are",
+    "orari": "Hours"
   },
   "regole": {
     "titolo": "Good to know"
   },
   "chiusura": {
     "titolo": "Book a place",
-    "riga": "Pick your dates: the manager replies by email within a day."
+    "riga": "We will reply as soon as possible."
   },
   "footer": {
     "cin": "CIN",
@@ -78,7 +83,8 @@
     "lingue": "Languages",
     "telefono": "Phone",
     "whatsapp": "Message us on WhatsApp",
-    "mail": "Email"
+    "mail": "Email",
+    "chiama": "Call"
   },
   "whatsapp": {
     "testo": "Hello, I would like some information about the hut."
@@ -264,5 +270,11 @@
     "titolo": "Photo credits",
     "testo": "The photos of this demo come from Wikimedia Commons, under these licences.",
     "foto": "{file}: {autore}, {licenza}"
+  },
+  "carosello": {
+    "etichetta": "Photos of the hut",
+    "prec": "Previous photo",
+    "succ": "Next photo",
+    "foto": "Photo {n} of {tot}"
   }
 }

@@ -12,7 +12,8 @@
       "rifugio": "Rifugio",
       "malga": "Malga",
       "agriturismo": "Agriturismo"
-    }
+    },
+    "home": "{nome}, pagina iniziale"
   },
   "lingua": {
     "etichetta": "Lingua",
@@ -32,14 +33,15 @@
     "titolo": "{nome} in {localita}"
   },
   "arrivare": {
-    "titolo": "Come arrivare al rifugio",
+    "titolo": "Come arrivare",
     "quota": "Quota",
     "orari": "Orari",
     "mappa": "Apri la mappa",
     "chiamaci": "Chiamaci",
     "accesso": "Accesso",
     "stagione": "Stagione",
-    "periodo": "dal {dal} al {al}"
+    "periodo": "dal {dal} al {al}",
+    "scarica": "Scarica la mappa dei sentieri"
   },
   "camere": {
     "titolo": "Camere e prezzi",
@@ -56,18 +58,21 @@
     "titolo": "In cucina",
     "lato": "Piatti del giorno, prezzi indicativi.",
     "prenota": "Prenota un tavolo",
-    "tavolo": "Tavolo fuori orario"
+    "tavolo": "Tavolo fuori orario",
+    "orari": "Orari dei pasti",
+    "menu": "Menu"
   },
   "rifugio": {
     "titolo": "Il rifugio",
-    "chi": "Chi siamo"
+    "chi": "Chi siamo",
+    "orari": "Orari"
   },
   "regole": {
     "titolo": "Da sapere"
   },
   "chiusura": {
     "titolo": "Prenota un posto",
-    "riga": "Scegli le date: il gestore risponde via mail entro un giorno."
+    "riga": "Vi risponderemo il prima possibile."
   },
   "footer": {
     "cin": "CIN",
@@ -78,7 +83,8 @@
     "lingue": "Lingue",
     "telefono": "Telefono",
     "whatsapp": "Scrivici su WhatsApp",
-    "mail": "Mail"
+    "mail": "Mail",
+    "chiama": "Chiama"
   },
   "whatsapp": {
     "testo": "Ciao, vorrei informazioni sul rifugio."
@@ -264,5 +270,11 @@
     "titolo": "Crediti delle foto",
     "testo": "Le foto di questa demo arrivano da Wikimedia Commons, con queste licenze.",
     "foto": "{file}: {autore}, {licenza}"
+  },
+  "carosello": {
+    "etichetta": "Foto del rifugio",
+    "prec": "Foto precedente",
+    "succ": "Foto successiva",
+    "foto": "Foto {n} di {tot}"
   }
 }

@@ -12,7 +12,8 @@
       "rifugio": "山间小屋",
       "malga": "高山牧场",
       "agriturismo": "农家住宿"
-    }
+    },
+    "home": "{nome}，首页"
   },
   "lingua": {
     "etichetta": "语言",
@@ -32,14 +33,15 @@
     "titolo": "{localita}的{nome}"
   },
   "arrivare": {
-    "titolo": "如何到达小屋",
+    "titolo": "如何到达",
     "quota": "海拔",
     "orari": "时间",
     "mappa": "打开地图",
     "chiamaci": "给我们打电话",
     "accesso": "路线",
     "stagione": "营业季",
-    "periodo": "{dal} 至 {al}"
+    "periodo": "{dal} 至 {al}",
+    "scarica": "下载步道地图"
   },
   "camere": {
     "titolo": "客房和价格",
@@ -56,18 +58,21 @@
     "titolo": "厨房",
     "lato": "每日菜品，价格仅供参考。",
     "prenota": "预订餐桌",
-    "tavolo": "非用餐时段餐桌"
+    "tavolo": "非用餐时段餐桌",
+    "orari": "用餐时间",
+    "menu": "菜单"
   },
   "rifugio": {
     "titolo": "小屋",
-    "chi": "关于我们"
+    "chi": "关于我们",
+    "orari": "时间"
   },
   "regole": {
     "titolo": "须知"
   },
   "chiusura": {
     "titolo": "预订床位",
-    "riga": "选择日期：管理员会在一天内通过邮件回复。"
+    "riga": "我们会尽快回复。"
   },
   "footer": {
     "cin": "CIN",
@@ -78,7 +83,8 @@
     "lingue": "语言",
     "telefono": "电话",
     "whatsapp": "通过 WhatsApp 联系我们",
-    "mail": "邮件"
+    "mail": "邮件",
+    "chiama": "拨打电话"
   },
   "whatsapp": {
     "testo": "你好，我想了解小屋的信息。"
@@ -264,5 +270,11 @@
     "titolo": "照片来源",
     "testo": "本演示中的照片来自 Wikimedia Commons，许可如下。",
     "foto": "{file}：{autore}，{licenza}"
+  },
+  "carosello": {
+    "etichetta": "小屋照片",
+    "prec": "上一张",
+    "succ": "下一张",
+    "foto": "第 {n} 张，共 {tot} 张"
   }
 }
