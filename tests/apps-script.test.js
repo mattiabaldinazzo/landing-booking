@@ -98,7 +98,7 @@ const DAY = (() => { const d = new Date(Date.now() + 30 * 86400000); return d.to
 const NEXT = (() => { const d = new Date(Date.now() + 31 * 86400000); return d.toISOString().slice(0, 10); })();
 function payload(items, extra) {
   return Object.assign({ rid: crypto.randomBytes(16).toString('hex'), lang: 'en', items, website: '', t0: Date.now() - 60000, privacy: true,
-    contact: { name: 'Anna Bianchi', email: `anna${Math.random().toString(36).slice(2)}@example.com`, phone: '', notes: '=HYPERLINK("x")' } }, extra || {});
+    contact: { name: 'Anna Bianchi', email: `anna${Math.random().toString(36).slice(2)}@example.com`, phone: '+39 333 1234567', notes: '=HYPERLINK("x")' } }, extra || {});
 }
 const room = (persons) => ({ type: 'camera', roomId: 'sei', from: DAY, to: NEXT, persons });
 
@@ -202,6 +202,6 @@ test('antispam: honeypot, compilazione troppo veloce, limite per mail, richiesta
   assert.equal(env.sheets.Prenotazioni.rows.length, 2);
   const email = 'spam@example.com';
   let last;
-  for (let i = 0; i < 4; i++) last = env.ctx.handleRequest_(payload([{ type: 'pasto', service: 'cena', date: DAY, slot: '19:00', persons: 1 }], { contact: { name: 'Mario', email } }));
+  for (let i = 0; i < 4; i++) last = env.ctx.handleRequest_(payload([{ type: 'pasto', service: 'cena', date: DAY, slot: '19:00', persons: 1 }], { contact: { name: 'Mario', email, phone: '+39 333 7654321' } }));
   assert.equal(last.error, 'troppe_richieste');
 });

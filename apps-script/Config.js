@@ -32,11 +32,21 @@ var CONFIG = {
   "stagioni": [
     {
       "dal": "2026-12-20",
-      "al": "2027-04-06"
+      "al": "2027-04-06",
+      "nome": {
+        "it": "Inverno",
+        "en": "Winter",
+        "de": "Winter"
+      }
     },
     {
       "dal": "2027-06-12",
-      "al": "2027-09-26"
+      "al": "2027-09-26",
+      "nome": {
+        "it": "Estate",
+        "en": "Summer",
+        "de": "Sommer"
+      }
     }
   ],
   "api": {
@@ -188,6 +198,8 @@ var CONFIG = {
   "ristorazione": {
     "colazione": {
       "attivo": true,
+      "dalle": "07:00",
+      "alle": "09:00",
       "giorni": [
         0,
         1,
@@ -211,6 +223,8 @@ var CONFIG = {
     },
     "pranzo": {
       "attivo": true,
+      "dalle": "12:00",
+      "alle": "14:30",
       "giorni": [
         0,
         2,
@@ -233,6 +247,8 @@ var CONFIG = {
     },
     "cena": {
       "attivo": true,
+      "dalle": "19:00",
+      "alle": "21:00",
       "giorni": [
         0,
         1,
@@ -252,6 +268,8 @@ var CONFIG = {
     },
     "tavoloFuoriOrario": {
       "attivo": true,
+      "dalle": "15:00",
+      "alle": "18:00",
       "giorni": [
         0,
         2,

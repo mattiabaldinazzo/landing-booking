@@ -464,7 +464,7 @@ var Core = (function () {
     var notes = cleanText(c.notes, true);
     if (name.length < 2 || name.length > 80) err('contact.name', 'nome_non_valido');
     if (email.length > 120 || !EMAIL_RE.test(email)) err('contact.email', 'email_non_valida');
-    if (phone && !PHONE_RE.test(phone)) err('contact.phone', 'telefono_non_valido');
+    if (!phone || !PHONE_RE.test(phone)) err('contact.phone', 'telefono_non_valido');
     if (notes.length > 1000) err('contact.notes', 'note_troppo_lunghe');
     if (p.privacy !== true) err('privacy', 'privacy_obbligatoria');
 

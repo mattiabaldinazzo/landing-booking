@@ -27,7 +27,8 @@
     "cucina": "Cuisine",
     "rifugio": "Refuge",
     "prenota": "Réserver une place",
-    "home": "Retour au refuge"
+    "home": "Retour au refuge",
+    "prenotaBreve": "Réserver"
   },
   "hero": {
     "titolo": "{nome} en {localita}"
@@ -59,13 +60,15 @@
     "lato": "Plats du jour, prix indicatifs.",
     "prenota": "Réserver une table",
     "tavolo": "Table hors des heures de repas",
-    "orari": "Horaires des repas",
+    "orari": "Horaires",
     "menu": "Menu"
   },
   "rifugio": {
     "titolo": "Le refuge",
     "chi": "Qui sommes-nous",
-    "orari": "Horaires"
+    "orari": "Horaires",
+    "stagione": "Saison",
+    "apertoDal": "du {dal} au {al}"
   },
   "regole": {
     "titolo": "Bon à savoir"
@@ -96,7 +99,7 @@
   },
   "prenota": {
     "titolo": "Réserver au {nome}",
-    "sottotitolo": "Chambres, repas et services en une seule demande. Aucun paiement en ligne.",
+    "sottotitolo": "Vous trouverez ici tous nos services : remplissez le formulaire ci-dessous pour réserver ou demander des informations.",
     "passo1": "Ce que vous réservez",
     "passo2": "Vos coordonnées",
     "tipi": {
@@ -129,11 +132,11 @@
     "fascia": "Heure",
     "notti": "Nuits",
     "quantita": "Quantité",
-    "aggiungi": "Ajouter à la demande",
+    "aggiungi": "Ajouter au panier",
     "rimuovi": "Retirer",
     "riepilogo": "Votre demande",
     "vuoto": "Vous n'avez encore rien ajouté.",
-    "aggiunto": "Ajouté à la demande.",
+    "aggiunto": "Votre sélection a été ajoutée au panier : vérifiez le récapitulatif à droite. Remplissez le formulaire ci-dessous pour nous envoyer votre demande.",
     "liberi": "{n} libres",
     "esauritoBreve": "Complet",
     "chiusoBreve": "Fermé",
@@ -145,16 +148,16 @@
     "scegliPartenza": "Choisissez maintenant le jour de départ",
     "scegliGiorno": "Choisissez le jour",
     "nonGestita": "Sur demande : le gardien confirme la disponibilité.",
-    "stima": "Estimation {totale}",
-    "stimaNota": "Estimation non contractuelle, aucun paiement en ligne.",
+    "stima": "Total {totale}",
+    "stimaNota": "Aucun paiement en ligne : vous payez au refuge.",
     "stimaParziale": "Les éléments sans prix se paient au refuge.",
     "promo": "Offre : {nome}",
     "nome": "Prénom et nom",
     "email": "E-mail",
-    "telefono": "Téléphone (facultatif)",
+    "telefono": "Téléphone",
     "note": "Remarques (facultatives)",
     "noteAiuto": "N'écrivez pas de données de santé. Pour les allergies et intolérances, utilisez la case ci-dessous.",
-    "intolleranze": "Il y a des allergies ou intolérances alimentaires dans le groupe : nous en parlerons en personne.",
+    "intolleranze": "Il y a des allergies ou intolérances alimentaires dans le groupe. Merci de prévenir l'équipe à votre arrivée.",
     "privacyPrima": "J'ai lu la ",
     "privacyLink": "politique de confidentialité",
     "privacyDopo": " et j'accepte le traitement de mes données pour cette demande.",
@@ -164,7 +167,7 @@
     "offline": "Le serveur ne répond pas. Vos données restent sur cette page : réessayez dans un instant.",
     "riprovaOra": "Réessayer maintenant",
     "bozza": "Nous avons repris la demande que vous remplissiez.",
-    "risposta": "Le gardien répond par e-mail, en général sous un jour.",
+    "risposta": "Nous répondons par e-mail, le délai moyen est d'environ un jour ouvré.",
     "codice": "Code de réservation",
     "codiceNota": "Gardez-le : c'est le même dans chaque e-mail.",
     "nuova": "Faire une autre demande",
@@ -185,7 +188,10 @@
       "cambia": "Modifier la demande"
     },
     "contatti": "Vous préférez parler à quelqu'un ?",
-    "demo": "Version de démonstration : les demandes ne sont pas réellement envoyées."
+    "demo": "Version de démonstration : les demandes ne sont pas réellement envoyées.",
+    "sottotitolo2": "Aucun paiement en ligne : vous réglez le montant total sur place.",
+    "inLoco": "Prix au refuge",
+    "carrello": "Panier"
   },
   "errori": {
     "conta": "Vérifiez les {n} champs signalés.",
@@ -211,7 +217,7 @@
     "quantita_non_valida": "Indiquez une quantité valable.",
     "nome_non_valido": "Indiquez prénom et nom.",
     "email_non_valida": "Indiquez une adresse e-mail avec @, par exemple nom@exemple.fr.",
-    "telefono_non_valido": "Uniquement des chiffres, des espaces et le + de l'indicatif.",
+    "telefono_non_valido": "Indiquez votre numéro de téléphone : chiffres, espaces et le + de l'indicatif.",
     "note_troppo_lunghe": "Les remarques dépassent 1 000 caractères.",
     "privacy_obbligatoria": "Cochez la case pour envoyer la demande.",
     "esaurito": "Certains éléments sont complets.",
@@ -251,7 +257,7 @@
     "titolareT": "Responsable du traitement",
     "titolare": "{titolare}, {sede}. Numéro de TVA {piva}. Contact : {email}, {tel}.",
     "datiT": "Quelles données nous collectons",
-    "dati": "Nom, e-mail, téléphone si vous l'indiquez, dates, nombre de personnes, services choisis, remarques et une réponse oui ou non sur les intolérances alimentaires. Nous ne collectons pas de données de santé : nous parlons des intolérances en personne.",
+    "dati": "Nom, e-mail, téléphone, dates, nombre de personnes, services choisis, remarques et une réponse oui ou non sur les intolérances alimentaires. Nous ne collectons pas de données de santé : nous parlons des intolérances en personne.",
     "finiT": "Pourquoi et sur quelle base",
     "fini": "Pour répondre à votre demande et gérer la réservation (article 6, paragraphe 1, point b du règlement (UE) 2016/679). Sans ces données nous ne pouvons pas réserver.",
     "conservazioneT": "Combien de temps",
@@ -280,5 +286,10 @@
   "popup": {
     "chiudi": "Fermer",
     "ok": "J'ai compris"
+  },
+  "orari": {
+    "servizio": "Service",
+    "giorni": "Jours",
+    "orario": "Horaire"
   }
 }

@@ -27,7 +27,8 @@
     "cucina": "Küche",
     "rifugio": "Hütte",
     "prenota": "Platz buchen",
-    "home": "Zurück zur Hütte"
+    "home": "Zurück zur Hütte",
+    "prenotaBreve": "Buchen"
   },
   "hero": {
     "titolo": "{nome} im {localita}"
@@ -59,13 +60,15 @@
     "lato": "Tagesgerichte, Richtpreise.",
     "prenota": "Tisch buchen",
     "tavolo": "Tisch außerhalb der Essenszeiten",
-    "orari": "Essenszeiten",
+    "orari": "Zeiten",
     "menu": "Speisekarte"
   },
   "rifugio": {
     "titolo": "Die Hütte",
     "chi": "Wer wir sind",
-    "orari": "Zeiten"
+    "orari": "Zeiten",
+    "stagione": "Saison",
+    "apertoDal": "{dal} bis {al}"
   },
   "regole": {
     "titolo": "Gut zu wissen"
@@ -96,7 +99,7 @@
   },
   "prenota": {
     "titolo": "Buchen auf der {nome}",
-    "sottotitolo": "Zimmer, Mahlzeiten und Leistungen in einer Anfrage. Keine Online-Zahlung.",
+    "sottotitolo": "Hier findest du alle unsere Leistungen: fülle das Formular unten aus, um zu buchen oder Informationen anzufragen.",
     "passo1": "Was du buchst",
     "passo2": "Deine Daten",
     "tipi": {
@@ -129,11 +132,11 @@
     "fascia": "Uhrzeit",
     "notti": "Nächte",
     "quantita": "Menge",
-    "aggiungi": "Zur Anfrage hinzufügen",
+    "aggiungi": "In den Warenkorb",
     "rimuovi": "Entfernen",
     "riepilogo": "Deine Anfrage",
     "vuoto": "Du hast noch nichts hinzugefügt.",
-    "aggiunto": "Zur Anfrage hinzugefügt.",
+    "aggiunto": "Deine Auswahl ist im Warenkorb: prüfe die Übersicht rechts. Fülle das Formular unten aus, um uns deine Anfrage zu senden.",
     "liberi": "{n} frei",
     "esauritoBreve": "Voll",
     "chiusoBreve": "Geschlossen",
@@ -145,16 +148,16 @@
     "scegliPartenza": "Wähle jetzt den Abreisetag",
     "scegliGiorno": "Wähle den Tag",
     "nonGestita": "Auf Anfrage: der Hüttenwirt bestätigt die Verfügbarkeit.",
-    "stima": "Schätzung {totale}",
-    "stimaNota": "Unverbindliche Schätzung, keine Online-Zahlung.",
+    "stima": "Gesamt {totale}",
+    "stimaNota": "Keine Online-Zahlung: du bezahlst auf der Hütte.",
     "stimaParziale": "Posten ohne Preis werden auf der Hütte bezahlt.",
     "promo": "Angebot: {nome}",
     "nome": "Vor- und Nachname",
     "email": "Mail",
-    "telefono": "Telefon (freiwillig)",
+    "telefono": "Telefon",
     "note": "Anmerkungen (freiwillig)",
     "noteAiuto": "Schreib keine Gesundheitsdaten. Für Allergien und Unverträglichkeiten nutze das Kästchen unten.",
-    "intolleranze": "In der Gruppe gibt es Lebensmittelallergien oder Unverträglichkeiten: wir sprechen persönlich darüber.",
+    "intolleranze": "In der Gruppe gibt es Lebensmittelallergien oder Unverträglichkeiten. Bitte informiere das Personal bei der Ankunft.",
     "privacyPrima": "Ich habe die ",
     "privacyLink": "Datenschutzerklärung",
     "privacyDopo": " gelesen und stimme der Verarbeitung meiner Daten für diese Anfrage zu.",
@@ -164,7 +167,7 @@
     "offline": "Der Server antwortet nicht. Deine Daten bleiben auf dieser Seite: versuch es gleich noch einmal.",
     "riprovaOra": "Jetzt erneut versuchen",
     "bozza": "Wir haben deine angefangene Anfrage wiederhergestellt.",
-    "risposta": "Der Hüttenwirt antwortet per Mail, meist innerhalb eines Tages.",
+    "risposta": "Wir antworten per Mail, die Wartezeit beträgt im Schnitt etwa einen Werktag.",
     "codice": "Buchungscode",
     "codiceNota": "Heb ihn auf: er steht in jeder Mail.",
     "nuova": "Neue Anfrage stellen",
@@ -185,7 +188,10 @@
       "cambia": "Anfrage ändern"
     },
     "contatti": "Lieber mit jemandem sprechen?",
-    "demo": "Demoversion: Anfragen werden nicht wirklich gesendet."
+    "demo": "Demoversion: Anfragen werden nicht wirklich gesendet.",
+    "sottotitolo2": "Keine Online-Zahlung nötig: du bezahlst den vollen Betrag vor Ort.",
+    "inLoco": "Preis auf der Hütte",
+    "carrello": "Warenkorb"
   },
   "errori": {
     "conta": "Prüfe die {n} markierten Felder.",
@@ -211,7 +217,7 @@
     "quantita_non_valida": "Gib eine gültige Menge ein.",
     "nome_non_valido": "Gib Vor- und Nachnamen ein.",
     "email_non_valida": "Gib eine Mail-Adresse mit @ ein, zum Beispiel name@beispiel.de.",
-    "telefono_non_valido": "Nur Ziffern, Leerzeichen und + für die Vorwahl.",
+    "telefono_non_valido": "Gib deine Telefonnummer ein: Ziffern, Leerzeichen und + für die Vorwahl.",
     "note_troppo_lunghe": "Die Anmerkungen sind länger als 1.000 Zeichen.",
     "privacy_obbligatoria": "Setz das Häkchen, um die Anfrage zu senden.",
     "esaurito": "Einige Posten sind ausgebucht.",
@@ -251,7 +257,7 @@
     "titolareT": "Verantwortlicher",
     "titolare": "{titolare}, {sede}. USt-IdNr. {piva}. Kontakt: {email}, {tel}.",
     "datiT": "Welche Daten wir erheben",
-    "dati": "Name, Mail, Telefon falls angegeben, Daten, Personenzahl, gewählte Leistungen, Anmerkungen und ein Ja oder Nein zu Lebensmittelunverträglichkeiten. Wir erheben keine Gesundheitsdaten: nach Unverträglichkeiten fragen wir persönlich.",
+    "dati": "Name, Mail, Telefon, Daten, Personenzahl, gewählte Leistungen, Anmerkungen und ein Ja oder Nein zu Lebensmittelunverträglichkeiten. Wir erheben keine Gesundheitsdaten: nach Unverträglichkeiten fragen wir persönlich.",
     "finiT": "Warum und auf welcher Grundlage",
     "fini": "Um deine Anfrage zu beantworten und die Buchung zu verwalten (Artikel 6 Absatz 1 Buchstabe b der Verordnung (EU) 2016/679). Ohne diese Daten können wir nicht buchen.",
     "conservazioneT": "Wie lange",
@@ -280,5 +286,10 @@
   "popup": {
     "chiudi": "Schließen",
     "ok": "Verstanden"
+  },
+  "orari": {
+    "servizio": "Leistung",
+    "giorni": "Tage",
+    "orario": "Uhrzeit"
   }
 }

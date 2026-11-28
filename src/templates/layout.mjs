@@ -100,7 +100,7 @@ export function header(ctx, page, nav) {
       ${words}
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="${page.bookHref}">${esc(t(ctx, 'nav.prenota'))}</a>
+      <a class="btn btn--primary" href="${page.bookHref}">${esc(t(ctx, 'nav.prenotaBreve'))}</a>
     </div>
     ${langPicker(ctx, page)}
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="${esc(t(ctx, 'meta.menu'))}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6.5h16M3 11h16M3 15.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>

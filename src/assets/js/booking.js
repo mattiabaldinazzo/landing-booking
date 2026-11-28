@@ -389,7 +389,7 @@ function itemText(it) {
 
 function addItem() {
   const it = currentItem();
-  const msg = (text, bad) => { el.addMsg.textContent = text; el.addMsg.classList.toggle('is-error', !!bad); };
+  const msg = (text, bad) => { el.addMsg.textContent = text; el.addMsg.classList.toggle('is-error', !!bad); el.addMsg.classList.toggle('is-ok', !bad); };
   const fake = { lang: D.lang, items: [it], website: '', t0: 0, privacy: true, contact: { name: 'xx', email: 'a@b.co' } };
   const errs = Core.validateRequest(cfg, fake, TODAY, 86400000).errors.filter((e) => e.field.indexOf('items.') === 0);
   if ((it.type === 'camera' && (!it.from || !it.to)) || (it.type !== 'camera' && !it.date)) return msg(tr('errori.data_non_valida'), true);
@@ -439,7 +439,7 @@ function renderList() {
     const tx = itemText(it);
     const q = D.moduli.mostraStimaPrezzo ? Core.quoteItem(cfg, it) : null;
     return `<li><span class="bk-list__name">${esc(tx.name)}</span><span class="bk-list__meta">${esc(tx.meta)}</span>
-      <span class="bk-list__price">${q ? esc(money(q.cents)) : ''}</span>
+      <span class="bk-list__price${q ? '' : ' is-muted'}">${q ? esc(money(q.cents)) : D.moduli.mostraStimaPrezzo ? esc(tr('prenota.inLoco')) : ''}</span>
       <button type="button" class="bk-list__remove" data-remove="${i}" aria-label="${esc(tr('prenota.rimuovi'))}: ${esc(tx.name)}">${esc(tr('prenota.rimuovi'))}</button></li>`;
   }).join('');
   el.empty.hidden = st.items.length > 0;

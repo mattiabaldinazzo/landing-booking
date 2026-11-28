@@ -1,7 +1,48 @@
 // Home del rifugio: una pagina per lingua (/it/, /en/, ...), raggiungibile dal logo.
 // Sezioni: apertura (descrizione e carosello), come arrivare, camere, cucina, rifugio, footer con contatti.
-import { esc, t, L, euro, formatNumber, formatDate, langUrl } from './util.mjs';
-import { head, header, legalRow, scripts, arrow, icons, telHref, mapsUrl, contactButtons } from './layout.mjs';
+import { esc, t, L, euro, formatNumber, langUrl } from './util.mjs';
+import { head, header, legalRow, scripts, icons, telHref, mapsUrl, contactButtons } from './layout.mjs';
+
+// Giorni della settimana in breve nella lingua della pagina, raggruppati: [1..6] -> "Lun–Sab", [0..6] -> "Lun–Dom"
+function daysLabel(ctx, giorni) {
+  const locale = t(ctx, 'meta.locale');
+  const name = (d) => {
+    const s = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + ((d + 6) % 7))));
+    return s.charAt(0).toUpperCase() + s.slice(1).replace(/\.$/, '');
+  };
+  const order = [1, 2, 3, 4, 5, 6, 0].filter((d) => giorni.includes(d)); // da lunedì a domenica
+  const pos = (d) => (d + 6) % 7;
+  const groups = [];
+  order.forEach((d) => {
+    const g = groups[groups.length - 1];
+    if (g && pos(d) === pos(g[g.length - 1]) + 1) g.push(d); else groups.push([d]);
+  });
+  return groups.map((g) => (g.length > 2 ? `${name(g[0])}–${name(g[g.length - 1])}` : g.map(name).join(', '))).join(', ');
+}
+
+function dateNum(ctx, iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat(t(ctx, 'meta.locale'), { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+// Carosello di foto: scorrimento a dito o trascinando, frecce sui bordi, pallini sotto
+function carousel(ctx, photos, opts) {
+  const { img } = ctx;
+  const n = photos.length;
+  const label = t(ctx, 'carosello.etichetta');
+  const slides = photos.map((p, i) => `<li class="carousel__slide" aria-roledescription="slide" aria-label="${esc(t(ctx, 'carosello.foto', { n: i + 1, tot: n }))}">
+            ${img.tag(p.file, { alt: L(ctx, p.alt), sizes: opts.sizes, eager: opts.eager && i === 0 })}
+          </li>`).join('\n          ');
+  const dots = photos.map((p, i) => `<button type="button" class="carousel__dot" data-go="${i}" aria-label="${esc(t(ctx, 'carosello.foto', { n: i + 1, tot: n }))}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
+  return `<div class="carousel ${opts.cls || ''}" data-carousel aria-roledescription="carousel" aria-label="${esc(label)}">
+        <ul class="carousel__track${opts.ratio ? ' carousel__track--' + opts.ratio : ''}" tabindex="0" aria-label="${esc(label)}">
+          ${slides}
+        </ul>
+        <button type="button" class="carousel__btn carousel__btn--prev" data-step="-1" aria-label="${esc(t(ctx, 'carosello.prec'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="carousel__btn carousel__btn--next" data-step="1" aria-label="${esc(t(ctx, 'carosello.succ'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="carousel__ctrl"><div class="carousel__dots">${dots}</div></div>
+      </div>`;
+}
 
 export function renderHome(ctx) {
   const { cfg, lang, base, img } = ctx;
@@ -24,7 +65,7 @@ export function renderHome(ctx) {
     description: t(ctx, 'meta.descrizione', { tipo, quota, localita: R.indirizzo.localita }),
     css: ctx.assets.siteCss,
     bookHref: book,
-    preload: `<link rel="preload" as="image" href="${base}${img.src(first.file, 800)}" imagesrcset="${img.srcset(first.file)}" imagesizes="(min-width: 1024px) 760px, 100vw" fetchpriority="high">`
+    preload: `<link rel="preload" as="image" href="${base}${img.src(first.file, 800)}" imagesrcset="${img.srcset(first.file)}" imagesizes="(min-width: 1024px) 600px, 100vw" fetchpriority="high">`
   };
 
   // Voci del menu di navigazione: solo i moduli attivi
@@ -33,14 +74,14 @@ export function renderHome(ctx) {
   if (foodOn) nav.push({ href: '#cucina', label: t(ctx, 'nav.cucina') });
   nav.push({ href: '#rifugio', label: t(ctx, 'nav.rifugio') });
 
-  const hoursList = LD.orari.map((o) => `<dt>${esc(L(ctx, o.giorni))}</dt><dd>${esc(o.ore)}</dd>`).join('');
+  // Tabella degli orari del rifugio (voce | orario)
+  const rifugioTable = `<table class="table">
+            <thead><tr><th scope="col">${esc(t(ctx, 'orari.servizio'))}</th><th scope="col">${esc(t(ctx, 'orari.orario'))}</th></tr></thead>
+            <tbody>${LD.orari.map((o) => `<tr><th scope="row">${esc(L(ctx, o.giorni))}</th><td>${esc(o.ore)}</td></tr>`).join('')}</tbody>
+          </table>`;
+  const seasonsList = cfg.stagioni.map((s) => `<li>${s.nome ? `<strong>${esc(L(ctx, s.nome))}</strong> ` : ''}${esc(t(ctx, 'rifugio.apertoDal', { dal: dateNum(ctx, s.dal), al: dateNum(ctx, s.al) }))}</li>`).join('');
 
-  // --- Apertura: nome, descrizione e carosello di foto (nessun pulsante: la prenotazione e' nel menu e in fondo)
-  const n = F.galleria.length;
-  const slides = F.galleria.map((p, i) => `<li class="carousel__slide" id="slide-${i + 1}" aria-roledescription="slide" aria-label="${esc(t(ctx, 'carosello.foto', { n: i + 1, tot: n }))}">
-            ${img.tag(p.file, { alt: L(ctx, p.alt), sizes: '(min-width: 1024px) 760px, 100vw', eager: i === 0 })}
-          </li>`).join('\n          ');
-  const dots = F.galleria.map((p, i) => `<button type="button" class="carousel__dot" data-go="${i}" aria-label="${esc(t(ctx, 'carosello.foto', { n: i + 1, tot: n }))}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
+  // --- Apertura: nome, descrizione e carosello di foto (nessun pulsante: la prenotazione e' nel menu)
   const hero = `<section class="home-hero" aria-labelledby="hero-h">
     <div class="wrap grid home-hero__grid">
       <div class="home-hero__text span-5">
@@ -49,19 +90,11 @@ export function renderHome(ctx) {
         <h1 id="hero-h">${esc(R.nome)}</h1>
         <p class="home-hero__lead">${esc(L(ctx, LD.descrizione))}</p>
       </div>
-      <div class="carousel span-7 start-6" data-carousel aria-roledescription="carousel" aria-label="${esc(t(ctx, 'carosello.etichetta'))}">
-        <ul class="carousel__track" tabindex="0" aria-label="${esc(t(ctx, 'carosello.etichetta'))}">
-          ${slides}
-        </ul>
-        <button type="button" class="carousel__btn carousel__btn--prev" data-step="-1" aria-label="${esc(t(ctx, 'carosello.prec'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button type="button" class="carousel__btn carousel__btn--next" data-step="1" aria-label="${esc(t(ctx, 'carosello.succ'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="carousel__ctrl"><div class="carousel__dots">${dots}</div>
-        </div>
-      </div>
+      ${carousel(ctx, F.galleria, { cls: 'span-6 start-7', sizes: '(min-width: 1024px) 600px, 100vw', eager: true })}
     </div>
   </section>`;
 
-  // --- Come arrivare
+  // --- Come arrivare: card con indirizzo e percorsi, pulsanti a destra (desktop) o sotto (telefono)
   const A = LD.arrivo;
   const routes = A.percorsi.map((r) => `<li>${esc(L(ctx, r))}</li>`).join('');
   const dl = A.mappaScaricabile ? `<a class="btn btn--secondary" href="${base}download/${encodeURIComponent(A.mappaScaricabile)}" download>${icons.download}${esc(t(ctx, 'arrivare.scarica'))}</a>` : '';
@@ -72,22 +105,21 @@ export function renderHome(ctx) {
         <p>${esc(L(ctx, A.descrizione))}</p>
       </div>
       <div class="grid grid--top">
-        <div class="card span-6">
+        <div class="card span-8">
           <p class="card__label">${esc(t(ctx, 'arrivare.quota'))} ${esc(quota)} m</p>
           <address class="card__address">${esc(R.indirizzo.via)}<br>${esc(R.indirizzo.localita)}</address>
           <ul class="routes">${routes}</ul>
-          <div class="btn-group">
-            <a class="btn btn--primary" href="${esc(mapsUrl(ctx))}" rel="noopener noreferrer">${icons.map}${esc(t(ctx, 'arrivare.mappa'))}</a>
-            <a class="btn btn--secondary" href="${telHref(ctx)}">${icons.phone}${esc(t(ctx, 'arrivare.chiamaci'))}</a>
-            ${dl}
-          </div>
         </div>
-        <figure class="photo span-6 r-43">${img.tag(F.arrivo.file, { alt: L(ctx, F.arrivo.alt), sizes: '(min-width: 1024px) 600px, 100vw', lazy: true })}</figure>
+        <div class="btn-stack span-4">
+          <a class="btn btn--primary" href="${esc(mapsUrl(ctx))}" rel="noopener noreferrer">${icons.map}${esc(t(ctx, 'arrivare.mappa'))}</a>
+          <a class="btn btn--secondary" href="${telHref(ctx)}">${icons.phone}${esc(t(ctx, 'arrivare.chiamaci'))}</a>
+          ${dl}
+        </div>
       </div>
     </div>
   </section>`;
 
-  // --- Camere: tipologie in card a sinistra, "Da sapere" in una card a destra
+  // --- Camere: card affiancate (scorrevoli su telefono), "Da sapere" a destra con il solo bordo
   let camere = '';
   if (M.camere.modalita === 'interno') {
     const rules = (LD.regolamento || []).map((r) => `<li>${esc(L(ctx, r))}</li>`).join('');
@@ -96,15 +128,15 @@ export function renderHome(ctx) {
         ? t(ctx, 'camere.postiCamera', { min: r.personeMin, max: r.personeMax })
         : t(ctx, 'camere.posti', { n: r.capienza });
       const inc = (r.inclusi || []).map((x) => L(ctx, x)).join(', ');
-      return `<article class="room">
-            <div class="room__media">${img.tag(r.foto[0].file, { alt: L(ctx, r.foto[0].alt), sizes: '(min-width: 1024px) 480px, 100vw', lazy: true })}</div>
+      return `<article class="room" data-hscroll-item>
+            <div class="room__media">${img.tag(r.foto[0].file, { alt: L(ctx, r.foto[0].alt), sizes: '(min-width: 1024px) 480px, 90vw', lazy: true })}</div>
             <div class="room__body">
               <h3>${esc(L(ctx, r.nome))}</h3>
               <p class="room__facts">${esc(facts)}</p>
               <p>${esc(L(ctx, r.descrizione))}${inc ? ' ' + esc(t(ctx, 'camere.inclusi', { lista: inc })) + '.' : ''}</p>
               <div class="room__foot">
                 <span class="room__price">${esc(t(ctx, 'camere.prezzo', { prezzo: euro(ctx, r.prezzoPersonaNotte) }))}</span>
-                <a class="link--arrow" href="${book}?camera=${encodeURIComponent(r.id)}">${esc(t(ctx, 'camere.prenota'))}${arrow}</a>
+                <a class="btn btn--primary btn--sm" href="${book}?camera=${encodeURIComponent(r.id)}">${esc(t(ctx, 'camere.prenota'))}</a>
               </div>
             </div>
           </article>`;
@@ -116,58 +148,56 @@ export function renderHome(ctx) {
         <p>${esc(L(ctx, LD.camereDescrizione))} ${esc(t(ctx, 'camere.lato'))}</p>
       </div>
       <div class="grid grid--top">
-        <div class="rooms span-9">
+        <div class="rooms span-9" data-hscroll>
           ${cards}
         </div>
-        ${rules ? `<aside class="card span-3 start-10" aria-labelledby="regole-h"><h3 id="regole-h">${esc(t(ctx, 'regole.titolo'))}</h3><ul class="rules">${rules}</ul></aside>` : ''}
+        ${rules ? `<aside class="card card--outline span-3 start-10" aria-labelledby="regole-h"><h3 id="regole-h">${esc(t(ctx, 'regole.titolo'))}</h3><ul class="bullets">${rules}</ul></aside>` : ''}
       </div>
     </div>
   </section>`;
   } else if (M.camere.modalita === 'redirect_cai') {
-    const r = (cfg.camere || [])[0];
     camere = `<section class="block block--alt" id="camere" aria-labelledby="camere-h">
     <div class="wrap">
       <div class="block__head">
         <h2 id="camere-h">${esc(t(ctx, 'camere.titolo'))}</h2>
         <p>${esc(L(ctx, LD.camereDescrizione))} ${esc(t(ctx, 'camere.caiTesto'))}</p>
       </div>
-      <div class="grid grid--top">
-        <div class="card span-6"><a class="btn btn--primary" href="${esc(M.camere.urlCai)}" rel="noopener noreferrer">${esc(t(ctx, 'camere.cai'))}</a></div>
-        ${r ? `<figure class="photo span-6 r-43">${img.tag(r.foto[0].file, { alt: L(ctx, r.foto[0].alt), sizes: '(min-width: 1024px) 600px, 100vw', lazy: true })}</figure>` : ''}
-      </div>
+      <a class="btn btn--primary" href="${esc(M.camere.urlCai)}" rel="noopener noreferrer">${esc(t(ctx, 'camere.cai'))}</a>
     </div>
   </section>`;
   }
 
-  // --- Cucina: descrizione, menu con prezzi (disattivabile da config), orari dei pasti in una card, pulsante
+  // --- Cucina: orari in tabella con il pulsante (sinistra), foto a destra, menu sotto (se attivo)
   let cucina = '';
   if (foodOn) {
+    const R2 = cfg.ristorazione;
+    const services = ['colazione', 'pranzo', 'cena'].filter((k) => R2[k].attivo).map((k) => ({ label: t(ctx, `prenota.pasti.${k}`), s: R2[k] }));
+    if (R2.tavoloFuoriOrario.attivo) services.push({ label: t(ctx, 'cucina.tavolo'), s: R2.tavoloFuoriOrario });
+    const table = `<table class="table table--3">
+            <thead><tr><th scope="col">${esc(t(ctx, 'orari.servizio'))}</th><th scope="col">${esc(t(ctx, 'orari.giorni'))}</th><th scope="col">${esc(t(ctx, 'orari.orario'))}</th></tr></thead>
+            <tbody>${services.map(({ label, s }) => `<tr><th scope="row">${esc(label)}</th><td>${esc(daysLabel(ctx, s.giorni))}</td><td>${esc(s.dalle)} – ${esc(s.alle)}</td></tr>`).join('')}</tbody>
+          </table>`;
     const rows = menuOn ? LD.cucina.menu.piatti.map((m) => `<li><span class="rows__name">${esc(L(ctx, m.nome))}</span><span class="rows__value">${esc(euro(ctx, m.prezzo))}</span></li>`).join('') : '';
-    const meals = ['colazione', 'pranzo', 'cena'].filter((k) => cfg.ristorazione[k].attivo)
-      .map((k) => `<dt>${esc(t(ctx, `prenota.pasti.${k}`))}</dt><dd>${cfg.ristorazione[k].fasce.map((f) => esc(f.ora)).join(' · ')}</dd>`).join('');
-    const tv = cfg.ristorazione.tavoloFuoriOrario;
-    const table = tv.attivo ? `<dt>${esc(t(ctx, 'cucina.tavolo'))}</dt><dd>${tv.fasce.map(esc).join(' · ')}</dd>` : '';
-    const [p1] = LD.foto.cucina;
     cucina = `<section class="block" id="cucina" aria-labelledby="cucina-h">
     <div class="wrap">
       <div class="block__head">
         <h2 id="cucina-h">${esc(t(ctx, 'cucina.titolo'))}</h2>
         <p>${esc(L(ctx, LD.cucina.descrizione))}</p>
       </div>
-      <div class="grid grid--top">
-        ${menuOn ? `<div class="card span-4"><h3>${esc(t(ctx, 'cucina.menu'))}</h3><p class="card__note">${esc(t(ctx, 'cucina.lato'))}</p><ul class="rows">${rows}</ul></div>` : ''}
-        <div class="span-4 stack${menuOn ? '' : ' span-6'}">
-          <div class="card"><h3>${esc(t(ctx, 'cucina.orari'))}</h3><dl class="hours">${meals}${table}</dl></div>
-          <div class="btn-group"><a class="btn btn--primary" href="${book}?tipo=pasto">${esc(t(ctx, 'cucina.prenota'))}${arrow}</a></div>
+      <div class="grid grid--top kitchen">
+        <div class="card card--outline span-5 kitchen__hours">
+          <h3>${esc(t(ctx, 'cucina.orari'))}</h3>
+          ${table}
+          <div><a class="btn btn--primary" href="${book}?tipo=pasto">${esc(t(ctx, 'cucina.prenota'))}</a></div>
         </div>
-        <figure class="photo r-45 span-4">${img.tag(p1.file, { alt: L(ctx, p1.alt), sizes: '(min-width: 1024px) 480px, 100vw', lazy: true })}</figure>
+        ${carousel(ctx, LD.foto.cucina, { cls: 'span-7 start-6 kitchen__photos', sizes: '(min-width: 1024px) 700px, 100vw', ratio: 'wide' })}
+        ${menuOn ? `<div class="card card--outline span-12 kitchen__menu"><h3>${esc(t(ctx, 'cucina.menu'))}</h3><p class="card__note">${esc(t(ctx, 'cucina.lato'))}</p><ul class="rows rows--2">${rows}</ul></div>` : ''}
       </div>
     </div>
   </section>`;
   }
 
-  // --- Il rifugio: presentazione, due foto, orari in una card
-  const [q1, q2] = LD.foto.rifugio;
+  // --- Il rifugio: orari e stagione a sinistra, foto a destra
   const rifugio = `<section class="block block--alt" id="rifugio" aria-labelledby="rifugio-h">
     <div class="wrap">
       <div class="block__head">
@@ -175,30 +205,26 @@ export function renderHome(ctx) {
         <p>${esc(L(ctx, LD.presentazione))}</p>
       </div>
       <div class="grid grid--top">
-        <div class="span-8 photo-pair">
-          <figure class="photo r-43">${img.tag(q1.file, { alt: L(ctx, q1.alt), sizes: '(min-width: 1024px) 400px, 50vw', lazy: true })}</figure>
-          <figure class="photo r-43">${img.tag(q2.file, { alt: L(ctx, q2.alt), sizes: '(min-width: 1024px) 400px, 50vw', lazy: true })}</figure>
+        <div class="span-5 stack">
+          <div class="card card--outline"><h3>${esc(t(ctx, 'rifugio.orari'))}</h3>${rifugioTable}</div>
+          <div class="card card--outline"><h3>${esc(t(ctx, 'rifugio.stagione'))}</h3><ul class="bullets">${seasonsList}</ul></div>
         </div>
-        <div class="card span-4 start-9"><h3>${esc(t(ctx, 'rifugio.orari'))}</h3><dl class="hours">${hoursList}</dl></div>
+        ${carousel(ctx, LD.foto.rifugio, { cls: 'span-7 start-6', sizes: '(min-width: 1024px) 700px, 100vw', ratio: 'wide' })}
       </div>
     </div>
   </section>`;
 
-  // --- Footer: chiusura con pulsante, indirizzo, contatti come pulsanti bianchi, card di orari e stagione
-  const seasons = cfg.stagioni.map((s) => `<li>${esc(t(ctx, 'arrivare.periodo', { dal: formatDate(ctx, s.dal), al: formatDate(ctx, s.al) }))}</li>`).join('');
-  const footer = `<footer class="site-footer" id="contact" aria-labelledby="close-h">
+  // --- Footer: indirizzo, contatti come pulsanti bianchi, card di orari e stagione
+  const hoursList = LD.orari.map((o) => `<dt>${esc(L(ctx, o.giorni))}</dt><dd>${esc(o.ore)}</dd>`).join('');
+  const footer = `<footer class="site-footer" id="contact">
   <div class="wrap">
-    <div class="site-footer__cta">
-      <div><h2 id="close-h">${esc(t(ctx, 'chiusura.titolo'))}</h2><p>${esc(t(ctx, 'chiusura.riga'))}</p></div>
-      <a class="btn btn--primary" href="${book}">${esc(t(ctx, 'nav.prenota'))}${arrow}</a>
-    </div>
     <div class="grid grid--top site-footer__grid">
       <div class="span-6">
         <address class="footer__address">${esc(R.indirizzo.via)}, ${esc(R.indirizzo.localita)}</address>
         ${contactButtons(ctx)}
       </div>
       <div class="card card--on-dark span-3 start-7"><h3>${esc(t(ctx, 'arrivare.orari'))}</h3><dl class="hours">${hoursList}</dl></div>
-      <div class="card card--on-dark span-3 start-10"><h3>${esc(t(ctx, 'arrivare.stagione'))}</h3><ul class="seasons">${seasons}</ul></div>
+      <div class="card card--on-dark span-3 start-10"><h3>${esc(t(ctx, 'arrivare.stagione'))}</h3><ul class="seasons">${seasonsList}</ul></div>
     </div>
     ${legalRow(ctx, page)}
   </div>
@@ -206,8 +232,8 @@ export function renderHome(ctx) {
 
   // --- Pop-up (fuori stagione, sempre o tra due date): si configura in config.popup
   const PU = cfg.popup;
-  const nextOpen = cfg.stagioni.map((x) => x.dal).sort();
-  const popup = PU && PU.attivo ? `<dialog class="popup" id="popup" aria-labelledby="popup-h" data-popup="${esc(JSON.stringify({ id: PU.id, quando: PU.quando, dal: PU.dal, al: PU.al, riapertura: PU.mostraRiapertura, aperture: nextOpen }))}">
+  const opens = cfg.stagioni.map((x) => x.dal).sort();
+  const popup = PU && PU.attivo ? `<dialog class="popup" id="popup" aria-labelledby="popup-h" data-popup="${esc(JSON.stringify({ id: PU.id, quando: PU.quando, dal: PU.dal, al: PU.al, riapertura: PU.mostraRiapertura, aperture: opens }))}">
   <button type="button" class="popup__close" data-popup-close aria-label="${esc(t(ctx, 'popup.chiudi'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <h2 id="popup-h">${esc(L(ctx, PU.titolo))}</h2>
   <p>${esc(L(ctx, PU.testo))}</p>
@@ -220,8 +246,6 @@ export function renderHome(ctx) {
 
   return `${head(ctx, page)}
 <body class="page-home">
-<!-- Redesign su richiesta del cliente: card e angoli arrotondati, carosello in apertura, sezioni alte quanto il contenuto.
-     Palette clay-pine e font di sistema come prima. -->
 ${header(ctx, page, nav)}
 <main id="top">
   ${hero}

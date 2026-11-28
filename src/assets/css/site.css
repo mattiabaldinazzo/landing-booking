@@ -1,7 +1,7 @@
 /*
   CSS del sito, caricato dopo il kit (system.css, layout.css) e prima di motion.css.
-  Design: fondo pietra chiaro, card bianche con angoli arrotondati, pulsanti a pillola, verde pino come accento.
-  Pensato prima per il telefono: sezioni alte quanto il contenuto, foto contenute, target da 44px.
+  Design: fondo color carta, card bianche o con il solo bordo, angoli moderati, pulsanti a pillola,
+  verde pino come accento. Pensato prima per il telefono: target da 44px, foto contenute.
   Font: solo di sistema (nessun font remoto), con copertura cinese e giapponese.
 */
 :root {
@@ -16,12 +16,12 @@
   --display-weight: 400;
   --display-tracking: -0.018em;
   --white: #ffffff;
+  --outline: #6b6d66; /* bordo grigio scuro delle card senza sfondo */
   --shadow: 0 1px 2px rgb(31 35 28 / .05), 0 8px 24px rgb(31 35 28 / .06);
-  --block-pad: clamp(40px, 6.5vh, 80px);
+  --block-gap: 40px; /* spazio tra testata e titolo quando si arriva a una sezione dal menu */
 }
-/* angoli arrotondati anche su una pagina "place" (il kit li vorrebbe squadrati) */
 :root[data-type="place"] { --r-sm: 6px; --r-md: 9px; --r-lg: 12px; --r-btn: 999px; }
-@media (max-width: 639px) { :root { --block-pad: 48px; } }
+@media (max-width: 639px) { :root { --block-gap: 32px; } }
 
 :lang(ja) {
   --font-text: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
@@ -33,39 +33,46 @@
 }
 :is(:lang(zh), :lang(ja)) :is(h1, h2, h3, .footer__address) { letter-spacing: 0; }
 
-/* ---------------------------------------------------------------- sezioni alte quanto il contenuto */
-/*
-  Ogni sezione occupa almeno lo schermo visibile sotto la testata e ha il contenuto centrato in verticale:
-  quando si arriva da una voce del menu si vede solo quella sezione, con lo stesso spazio sopra e sotto.
-  Una sezione più alta dello schermo si allunga e parte dall'alto, senza tagliare il titolo.
-*/
+/* ---------------------------------------------------------------- sezioni
+   Ogni sezione occupa almeno lo schermo sotto la testata: dal menu si vede solo quella sezione.
+   Il titolo parte poco sotto la testata (--block-gap); il contenuto non viene centrato in verticale. */
 main > :is(section.block, section.home-hero) {
   height: auto !important; min-height: 100vh !important; min-height: 100svh !important;
-  padding: calc(var(--nav) + var(--block-pad)) 0 calc(var(--block-pad) + var(--bar)) !important;
-  display: flex; flex-direction: column; justify-content: center;
+  padding: calc(var(--nav) + var(--block-gap)) 0 calc(var(--block-gap) + var(--bar)) !important;
+  display: flex; flex-direction: column; justify-content: flex-start;
 }
+main > section.home-hero { justify-content: center; }
 main > section.block > .wrap { display: block; height: auto; }
 .block--alt { background: var(--p-surface); }
-.block__head { max-width: 760px; margin-bottom: var(--s-6); display: grid; gap: var(--s-4); }
-.block__head p { font-size: var(--t-lead); line-height: 1.55; color: var(--ink); }
-@media (max-width: 639px) { .block__head { margin-bottom: var(--s-6); } .block__head p { font-size: 17px; } }
+.block__head { margin-bottom: var(--s-6); display: grid; gap: var(--s-3); }
+/* la descrizione arriva fino al bordo destro della pagina, come il resto del contenuto */
+.block__head p { font-size: var(--t-lead); line-height: 1.55; color: var(--ink); max-width: none; }
+@media (max-width: 639px) { .block__head { margin-bottom: var(--s-5); } .block__head p { font-size: 17px; } }
 
-/* ---------------------------------------------------------------- testata */
-.nav__logo { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--ink); }
+/* ---------------------------------------------------------------- testata
+   Desktop: logo e voci a sinistra, pulsante Prenota e lingua a destra. Logo e lingua hanno la stessa
+   larghezza, così le voci distano dal bordo sinistro quanto il pulsante dal bordo destro. */
+.nav__logo { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--ink); flex: none; }
 .logo { width: 40px; height: 40px; display: block; }
-@media (max-width: 639px) { .logo { width: 36px; height: 36px; } }
-/* menu su telefono e tablet: solo l'icona, senza bordo */
-.nav__toggle { border: 0 !important; background: transparent !important; width: 44px; height: 44px; border-radius: 12px; }
+.nav__toggle { border: 0 !important; background: transparent !important; width: 44px; height: 44px; border-radius: 10px; order: 11; }
 .nav__toggle:hover { background: var(--surface) !important; }
-
-/* selettore della lingua: sempre a destra, accanto al pulsante (desktop) o al menu (telefono) */
 .lp { position: relative; flex: none; order: 10; }
 .nav__actions { order: 9; }
-.nav__toggle { order: 11; }
+@media (min-width: 1024px) {
+  .nav .nav__bar { display: flex !important; align-items: center; gap: var(--s-5); }
+  .nav__logo { width: 72px; }
+  .nav .nav__links { flex: 1 1 auto; justify-content: flex-start; margin: 0; }
+  .nav .nav__links > .nav__item:first-child > .nav__link { padding-left: 0; }
+  .nav .nav__links > .nav__item:first-child > .nav__link::before { left: 0; }
+  .nav .nav__actions { margin-left: auto; }
+  .lp { width: 72px; display: flex; justify-content: flex-end; }
+}
+@media (max-width: 639px) { .logo { width: 36px; height: 36px; } }
+
+/* selettore della lingua: solo icona, codice e freccia */
 .lp__btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 40px; min-width: 44px; padding: 0 var(--s-3);
-  border: 0; border-radius: 10px; background: transparent; color: var(--ink);
-  font: 500 15px/1 var(--font-text); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; min-width: 44px; padding: 0 var(--s-2);
+  border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: 500 15px/1 var(--font-text); cursor: pointer;
 }
 .lp__btn:hover { background: var(--surface); }
 .lp__globe { width: 16px; height: 16px; }
@@ -76,11 +83,10 @@ main > section.block > .wrap { display: block; height: auto; }
   background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 12px 32px rgb(0 0 0 / .12);
 }
 .lp__menu[hidden] { display: none; }
-.lp__opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 44px; padding: 0 var(--s-3); border-radius: 10px; color: var(--ink); font-size: 16px; }
+.lp__opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 44px; padding: 0 var(--s-3); border-radius: 6px; color: var(--ink); font-size: 16px; }
 .lp__opt:hover, .lp__opt:focus-visible { background: var(--bg); }
 .lp__opt[aria-current="true"] { font-weight: 500; }
 .lp__check { width: 16px; height: 16px; color: var(--accent); }
-@media (min-width: 1024px) { .nav__bar > .lp { margin-left: var(--s-3); } }
 @media (max-width: 1023px) {
   .nav__bar > .lp { margin-left: auto; }
   .nav:not(.is-open) .nav__actions { margin-left: 0; }
@@ -89,31 +95,33 @@ main > section.block > .wrap { display: block; height: auto; }
 }
 @media (max-width: 639px) { .lp__menu { position: fixed; left: var(--gut); right: var(--gut); top: calc(var(--nav) + 8px); min-width: 0; } }
 
-/* ---------------------------------------------------------------- apertura: descrizione e carosello */
+/* ---------------------------------------------------------------- apertura */
 main > section.home-hero > .wrap.home-hero__grid { display: grid; align-items: center; row-gap: var(--s-6); }
 .home-hero__text { display: grid; gap: var(--s-4); align-content: center; }
 .home-hero h1 { font-size: clamp(36px, 3.4vw + 14px, 64px); line-height: 1.05; letter-spacing: -0.02em; }
-.home-hero__lead { font-size: var(--t-lead); line-height: 1.6; color: var(--ink); max-width: 46ch; }
+.home-hero__lead { font-size: var(--t-lead); line-height: 1.6; color: var(--ink); }
 .eyebrow { font-size: 14px; font-weight: 500; color: var(--muted); margin: 0; }
 .notice { font-size: 15px; line-height: 1.5; padding: var(--s-3) var(--s-4); background: var(--white); border-radius: var(--r-md); border: 1px solid var(--line); margin: 0; }
 .notice[hidden] { display: none; }
-@media (max-width: 1023px) {
-  .home-hero__grid > .span-5, .home-hero__grid > .span-7 { grid-column: 1 / -1; }
-}
+@media (max-width: 1023px) { .home-hero__grid > .span-5, .home-hero__grid > .span-6 { grid-column: 1 / -1; } }
 
+/* ---------------------------------------------------------------- carosello (home, cucina, rifugio) */
 .carousel { position: relative; min-width: 0; }
 .carousel__track {
   display: flex; gap: var(--s-3); margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory;
-  scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--r-lg); overscroll-behavior-x: contain;
+  scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--r-lg); overscroll-behavior-x: contain; cursor: grab;
 }
 .carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.carousel__track.is-dragging img { pointer-events: none; }
 .carousel__slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
-.carousel__slide img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); background: var(--surface); }
+.carousel__slide img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); background: var(--surface); -webkit-user-drag: none; }
+.carousel__track--wide .carousel__slide img { aspect-ratio: 3 / 2; }
 @media (max-width: 639px) { .carousel__slide img { aspect-ratio: 3 / 2; } }
 .carousel__ctrl { display: flex; justify-content: center; margin-top: var(--s-2); }
-/* frecce sui bordi della foto: solo l'icona, bianca con un'ombra leggera per leggersi su ogni foto */
+/* frecce sui bordi della foto: solo l'icona, bianca con un'ombra leggera */
 .carousel__btn {
-  position: absolute; top: calc(50% - 28px); transform: translateY(-50%); z-index: 2;
+  position: absolute; top: calc(50% - 26px); transform: translateY(-50%); z-index: 2;
   width: 48px; height: 64px; border: 0; background: transparent; color: #ffffff; cursor: pointer;
   display: inline-grid; place-items: center; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .55));
 }
@@ -130,11 +138,13 @@ main > section.home-hero > .wrap.home-hero__grid { display: grid; align-items: c
 .carousel__dot[aria-current="true"]::before { width: 22px; background: var(--ink); }
 .carousel__track:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
 
-/* ---------------------------------------------------------------- card, foto, pulsanti */
+/* ---------------------------------------------------------------- card, tabelle, pulsanti */
 .card {
   background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6);
   box-shadow: var(--shadow); display: grid; gap: var(--s-4); align-content: start;
 }
+/* card senza sfondo, con il solo bordo grigio scuro ("Da sapere", "Orari", "Stagione", "Menu") */
+.card--outline { background: transparent; border-color: var(--outline); box-shadow: none; }
 .card h3 { font: 500 20px/1.3 var(--font-text); letter-spacing: -0.01em; }
 .card__label { font-size: 14px; font-weight: 500; color: var(--muted); margin: 0; }
 .card__note { font-size: 15px; color: var(--muted); margin-top: calc(-1 * var(--s-2)); }
@@ -142,29 +152,39 @@ main > section.home-hero > .wrap.home-hero__grid { display: grid; align-items: c
 @media (max-width: 639px) {
   .card { padding: var(--s-5); }
   .card > * { min-width: 0; overflow-wrap: anywhere; }
-  .btn { white-space: normal; height: auto; min-height: var(--btn-h); padding-block: 10px; text-align: center; }
 }
+.stack { display: grid; gap: var(--s-4); align-content: start; }
 .grid > * { min-width: 0; }
-.stack { display: grid; gap: var(--s-5); align-content: start; }
 
-.photo { margin: 0; min-width: 0; }
-.photo img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio, 4 / 3); object-fit: cover; border-radius: var(--r-lg); background: var(--surface); }
-.r-43 { --ratio: 4 / 3; }
-.r-45 { --ratio: 4 / 5; }
-.photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-content: start; }
-@media (max-width: 639px) { .photo-pair { gap: var(--s-3); } }
+.bullets { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-2); }
+.bullets > li { line-height: 1.55; padding-left: 2px; text-align: left; }
+.bullets > li::marker { color: var(--accent); }
+
+/* tabella degli orari: righe sottili, intestazione piccola, orari allineati a destra */
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table th, .table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+.table thead th { font-size: 13px; font-weight: 500; color: var(--muted); padding-top: 0; border-bottom-color: var(--outline); }
+.table tbody th { font-weight: 500; padding-right: var(--s-4); }
+.table td + td, .table th + td:last-child, .table thead th:last-child { text-align: right; }
+.table td { padding-right: var(--s-3); }
+.table td { white-space: nowrap; }
+.table td:last-child { padding-right: 0; }
+@media (max-width: 639px) { .table--3 tbody th { white-space: normal; } .table th, .table td { font-size: 15px; } }
+.table tbody tr:last-child > * { border-bottom: 0; }
 
 .btn { gap: var(--s-2); }
 .btn .ic { width: 18px; height: 18px; flex: none; }
 .btn-group { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .btn-group > .btn { height: var(--btn-h); }
+/* pulsanti uno sotto l'altro (come arrivare): a destra della card su desktop, sotto su telefono */
+.btn-stack { display: grid; gap: var(--s-3); align-content: start; }
+.btn-stack > .btn { width: 100%; justify-content: center; }
 .btn--secondary { background: var(--white) !important; border-color: var(--line-strong) !important; }
-@media (max-width: 639px) { .btn-group > .btn { flex: 1 1 100%; justify-content: center; height: auto; min-height: 48px; } .site-footer__cta > .btn { width: 100%; justify-content: center; } }
-
-.link--arrow { white-space: nowrap; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; }
-.link--arrow::after { content: none; }
-.link--arrow .m-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur) var(--ease); }
-.link--arrow:hover .m-arrow { transform: translateX(3px); }
+.btn--sm { height: 40px; padding-inline: var(--s-4); font-size: 15px; }
+@media (max-width: 639px) {
+  .btn { white-space: normal; height: auto; min-height: var(--btn-h); padding-block: 10px; text-align: center; }
+  .btn-group > .btn { flex: 1 1 100%; justify-content: center; height: auto; min-height: 48px; }
+}
 
 /* ---------------------------------------------------------------- come arrivare */
 .routes { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -173,68 +193,63 @@ main > section.home-hero > .wrap.home-hero__grid { display: grid; align-items: c
 
 /* ---------------------------------------------------------------- camere */
 .rooms { display: grid; gap: var(--s-4); }
-/* desktop: tre card in colonna, "Da sapere" a destra */
-@media (min-width: 1024px) {
-  .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .rooms > .room { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .rooms .room__media img { min-height: 0; max-height: none; aspect-ratio: 16 / 10; height: auto; }
-  .rooms .room__foot { flex-direction: column; align-items: flex-start; align-self: end; }
-  .rooms .room__body { height: 100%; grid-template-rows: auto auto 1fr auto; }
-}
 .room {
-  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--white); border: 1px solid var(--line);
-  border-radius: var(--r-lg); overflow: clip; box-shadow: var(--shadow);
+  display: grid; grid-template-rows: auto 1fr; background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r-lg); overflow: clip; box-shadow: var(--shadow); min-width: 0;
 }
-.room__media img { width: 100%; height: 100%; min-height: 168px; max-height: 196px; object-fit: cover; display: block; }
-.room__body { padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-1); align-content: start; }
-.room__body h3 { font: 500 21px/1.3 var(--font-text); }
+.room__media img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; display: block; }
+.room__body { padding: var(--s-4) var(--s-5) var(--s-5); display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-1); }
+.room__body h3 { font: 500 20px/1.3 var(--font-text); }
 .room__facts { color: var(--muted); font-size: 15px; }
-.room__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); margin-top: var(--s-1); padding-top: var(--s-1); border-top: 1px solid var(--line); }
+.room__foot { display: grid; gap: var(--s-3); margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); justify-items: start; }
 .room__price { font-weight: 500; font-variant-numeric: tabular-nums; }
-.rules { list-style: none; margin: 0; padding: 0; display: grid; }
-.rules > li { padding-block: var(--s-3); border-top: 1px solid var(--line); line-height: 1.55; }
-.rules > li:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 1024px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .rooms, .card--outline.span-3 { grid-column: 1 / -1; } }
+/* tablet e telefono: card scorrevoli in orizzontale; la successiva si vede a destra, sfocata finché è nascosta */
 @media (max-width: 1023px) {
-  .rooms, aside.card { grid-column: 1 / -1; }
-}
-@media (max-width: 639px) {
-  .room { grid-template-columns: minmax(0, 1fr); }
-  .room__media img { min-height: 0; max-height: none; aspect-ratio: 16 / 10; height: auto; }
-  .room__body { padding: var(--s-5); }
+  .rooms {
+    display: flex; gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gut)); padding: 2px var(--gut) var(--s-3); scroll-padding-inline: var(--gut);
+  }
+  .rooms::-webkit-scrollbar { display: none; }
+  .rooms > .room { flex: 0 0 min(82%, 420px); scroll-snap-align: start; transition: filter 240ms var(--ease), opacity 240ms var(--ease); }
+  .rooms > .room.is-peek { filter: blur(2px); opacity: .7; }
 }
 
-/* ---------------------------------------------------------------- cucina e orari */
-.rows > li:first-child { padding-top: var(--s-2); }
-.rows > li:last-child { border-bottom: 0; padding-bottom: 0; }
+/* ---------------------------------------------------------------- cucina */
+.kitchen__hours > div:last-child { margin-top: var(--s-2); }
+.rows--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); }
+.rows--2 > li:first-child, .rows--2 > li:nth-child(2) { padding-top: var(--s-2); }
+.rows--2 > li { border-bottom: 1px solid var(--line); }
+@media (max-width: 1023px) {
+  .kitchen > * { grid-column: 1 / -1 !important; }
+  .kitchen__hours { order: 1; } .kitchen__menu { order: 2; } .kitchen__photos { order: 3; }
+}
+@media (max-width: 639px) { .rows--2 { grid-template-columns: minmax(0, 1fr); } }
 .hours { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3) var(--s-5); margin: 0; }
 .hours dt { color: var(--ink); }
 .hours dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-@media (max-width: 1023px) { .grid > .span-6, .grid > .span-8, .grid > .span-4, .grid > .span-3 { grid-column: 1 / -1; } }
-@media (max-width: 1023px) and (min-width: 640px) { .site-footer__grid > .card { grid-column: span 6; } }
+@media (max-width: 1023px) { .grid > .span-5, .grid > .span-7, .grid > .span-8, .grid > .span-4, .grid > .span-3 { grid-column: 1 / -1; } }
+@media (max-width: 1023px) and (min-width: 640px) { .site-footer__grid > .card { grid-column: span 6 !important; } }
 
 /* ---------------------------------------------------------------- footer */
-.site-footer { background: var(--p-accent); color: var(--p-accent-ink); padding: var(--block-pad) 0 calc(var(--s-6) + var(--bar)); --ink: #ffffff; --muted: rgb(255 255 255 / .78); --line: rgb(255 255 255 / .2); --line-strong: rgb(255 255 255 / .45); --bg: var(--p-accent); }
-.site-footer__cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); padding-bottom: var(--s-7); margin-bottom: var(--s-7); border-bottom: 1px solid var(--line); }
-.site-footer__cta h2 { color: inherit; }
-.site-footer__cta p { margin-top: var(--s-3); font-size: var(--t-lead); }
-.site-footer .btn--primary { background: var(--white); color: var(--p-accent); border-color: var(--white); }
-.site-footer .btn--primary:hover { background: #e8efe9; }
+.site-footer { background: var(--p-accent); color: var(--p-accent-ink); padding: 80px 0 calc(var(--s-6) + var(--bar)); --ink: #ffffff; --muted: rgb(255 255 255 / .78); --line: rgb(255 255 255 / .2); --line-strong: rgb(255 255 255 / .45); --bg: var(--p-accent); }
 .site-footer :focus-visible { outline-color: var(--white); }
 .footer__address { font: var(--display-weight) clamp(26px, 2vw + 16px, 36px)/1.2 var(--font-display); font-style: normal; margin-bottom: var(--s-5); }
 .contact-btns { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3); }
-/* contatti come pulsanti bianchi */
+/* contatti come pulsanti bianchi (sul verde) o bianchi con bordo (su fondo chiaro) */
 .chip {
   display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5); border-radius: 999px;
   background: var(--white); color: var(--p-ink) !important; font-weight: 500; text-decoration: none !important; background-image: none !important;
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  border: 1px solid var(--line-strong); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.chip:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgb(0 0 0 / .18); }
+.site-footer .chip { border-color: var(--white); }
+.chip:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgb(0 0 0 / .14); }
 .chip .ic { width: 20px; height: 20px; flex: none; }
 .chip::after { content: none !important; }
 @media (max-width: 639px) { .contact-btns > li { flex: 1 1 100%; } .chip { width: 100%; justify-content: center; } }
 .card--on-dark { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .22); box-shadow: none; color: var(--white); }
-.card--on-dark h3 { color: var(--white); }
-.card--on-dark .hours dt, .card--on-dark .hours dd { color: var(--white); }
+.card--on-dark h3, .card--on-dark .hours dt, .card--on-dark .hours dd { color: var(--white); }
 .seasons { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
 .site-footer__grid { margin-bottom: var(--s-8); }
 .footer__legal { align-items: center; font-size: var(--t-small); border-top: 1px solid var(--line); padding-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
@@ -243,8 +258,6 @@ main > section.home-hero > .wrap.home-hero__grid { display: grid; align-items: c
 .legal__langs a, .footer__legal > a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 .legal__langs a[aria-current="true"] { text-decoration-color: currentColor; font-weight: 500; }
 .credits-link { color: var(--muted); }
-
-@media (prefers-reduced-motion: reduce) { .carousel__track { scroll-behavior: auto; } .lp__chev, .chip, .carousel__dot::before { transition: none; } }
 
 /* ---------------------------------------------------------------- pop-up */
 .popup {
@@ -267,17 +280,20 @@ main > section.home-hero > .wrap.home-hero__grid { display: grid; align-items: c
 }
 
 /* ---------------------------------------------------------------- testo giustificato
-   Giustificato con la sillabazione della lingua della pagina (lang su <html>) e text-wrap: pretty,
-   così le parole lunghe vanno a capo con il trattino e non restano spazi larghi tra le parole.
-   Le righe corte (etichette, prezzi, pulsanti) restano allineate a sinistra. */
-:is(.block__head p, .home-hero__lead, .card p:not(.card__label), .room__body p:not(.room__facts), .routes li, .rules li,
-    .popup p, .doc__block p, .bk-hero .t-lead, .site-footer__cta p, .notice) {
+   Con la sillabazione della lingua della pagina e text-wrap: pretty, per non lasciare spazi larghi.
+   Le righe corte (etichette, prezzi, pulsanti, tabelle) restano allineate a sinistra. */
+:is(.block__head p, .home-hero__lead, .card p:not(.card__label):not(.card__note), .room__body p:not(.room__facts), .routes li,
+    .popup p, .doc__block p, .bk-hero .t-lead, .notice) {
   text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto;
-  hyphenate-limit-chars: 7 3 3; text-wrap: pretty; word-spacing: -0.01em;
+  hyphenate-limit-chars: 7 3 3; text-wrap: pretty;
 }
-/* su colonne molto strette il giustificato apre buchi: sotto i 360px torna a sinistra */
+/* colonne strette (tre camere affiancate, "Da sapere", stagione): a sinistra, per non aprire buchi tra le parole */
+@media (min-width: 1024px) { :is(.rooms .room__body p, .card--outline.span-3 li, .stack .bullets li) { text-align: left !important; } }
 @media (max-width: 359px) {
-  :is(.block__head p, .home-hero__lead, .card p, .room__body p, .routes li, .rules li, .popup p, .doc__block p, .notice) { text-align: left; }
+  :is(.block__head p, .home-hero__lead, .card p, .room__body p, .routes li, .bullets li, .popup p, .doc__block p, .notice) { text-align: left !important; }
 }
-/* colonne strette su desktop (tre camere affiancate, "Da sapere"): a sinistra, per non aprire buchi tra le parole */
-@media (min-width: 1024px) { :is(.rooms .room__body p, .rules li) { text-align: left; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track { scroll-behavior: auto; }
+  .lp__chev, .chip, .carousel__dot::before, .rooms > .room { transition: none; }
+}

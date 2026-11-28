@@ -27,7 +27,8 @@
     "cucina": "Kitchen",
     "rifugio": "The hut",
     "prenota": "Book a place",
-    "home": "Back to the hut"
+    "home": "Back to the hut",
+    "prenotaBreve": "Book"
   },
   "hero": {
     "titolo": "{nome} in {localita}"
@@ -59,13 +60,15 @@
     "lato": "Dishes of the day, indicative prices.",
     "prenota": "Book a table",
     "tavolo": "Table outside meal times",
-    "orari": "Meal times",
+    "orari": "Hours",
     "menu": "Menu"
   },
   "rifugio": {
     "titolo": "The hut",
     "chi": "Who we are",
-    "orari": "Hours"
+    "orari": "Hours",
+    "stagione": "Season",
+    "apertoDal": "{dal} to {al}"
   },
   "regole": {
     "titolo": "Good to know"
@@ -96,7 +99,7 @@
   },
   "prenota": {
     "titolo": "Book at {nome}",
-    "sottotitolo": "Rooms, meals and services in one request. No online payment.",
+    "sottotitolo": "Here you find all our services: fill in the form below to book or ask for information.",
     "passo1": "What you book",
     "passo2": "Your details",
     "tipi": {
@@ -129,11 +132,11 @@
     "fascia": "Time",
     "notti": "Nights",
     "quantita": "Quantity",
-    "aggiungi": "Add to the request",
+    "aggiungi": "Add to cart",
     "rimuovi": "Remove",
     "riepilogo": "Your request",
     "vuoto": "You have not added anything yet.",
-    "aggiunto": "Added to the request.",
+    "aggiunto": "Your selection has been added to the cart: check the summary on the right. Fill in the form below to send us your request.",
     "liberi": "{n} free",
     "esauritoBreve": "Full",
     "chiusoBreve": "Closed",
@@ -145,16 +148,16 @@
     "scegliPartenza": "Now choose your departure day",
     "scegliGiorno": "Choose the day",
     "nonGestita": "On request: the manager confirms availability.",
-    "stima": "Estimate {totale}",
-    "stimaNota": "Non-binding estimate, no online payment.",
+    "stima": "Total {totale}",
+    "stimaNota": "No online payment: you pay at the hut.",
     "stimaParziale": "Items without a price are paid at the hut.",
     "promo": "Offer: {nome}",
     "nome": "Full name",
     "email": "Email",
-    "telefono": "Phone (optional)",
+    "telefono": "Phone",
     "note": "Notes (optional)",
     "noteAiuto": "Do not write health details. For allergies and intolerances use the box below.",
-    "intolleranze": "Someone in the group has food allergies or intolerances: we will talk in person.",
+    "intolleranze": "Someone in the group has food allergies or intolerances. Please tell the staff when you arrive.",
     "privacyPrima": "I have read the ",
     "privacyLink": "privacy notice",
     "privacyDopo": " and agree to my data being used to handle this request.",
@@ -164,7 +167,7 @@
     "offline": "The server is not answering. Your details stay on this page: try again shortly.",
     "riprovaOra": "Try again now",
     "bozza": "We restored the request you were filling in.",
-    "risposta": "The manager replies by email, usually within a day.",
+    "risposta": "We reply by email; the average waiting time is about one working day.",
     "codice": "Booking code",
     "codiceNota": "Keep it: it is the same in every email.",
     "nuova": "Make another request",
@@ -185,7 +188,10 @@
       "cambia": "Change the request"
     },
     "contatti": "Would you rather talk to someone?",
-    "demo": "Demo version: requests are not really sent."
+    "demo": "Demo version: requests are not really sent.",
+    "sottotitolo2": "No online payment is required: you pay the full amount on site.",
+    "inLoco": "Price at the hut",
+    "carrello": "Cart"
   },
   "errori": {
     "conta": "Check the {n} highlighted fields.",
@@ -211,7 +217,7 @@
     "quantita_non_valida": "Write a valid quantity.",
     "nome_non_valido": "Write your first and last name.",
     "email_non_valida": "Write an email address with an @, like name@example.com.",
-    "telefono_non_valido": "Use only digits, spaces and a + for the country code.",
+    "telefono_non_valido": "Write your phone number: digits, spaces and a + for the country code.",
     "note_troppo_lunghe": "The notes are longer than 1,000 characters.",
     "privacy_obbligatoria": "Tick the box to send the request.",
     "esaurito": "Some items are full.",
@@ -251,7 +257,7 @@
     "titolareT": "Data controller",
     "titolare": "{titolare}, {sede}. VAT number {piva}. Contact: {email}, {tel}.",
     "datiT": "What data we collect",
-    "dati": "Name, email, phone if you give it, dates, number of people, chosen services, notes and a yes or no answer about food intolerances. We do not collect health data: we ask about intolerances in person.",
+    "dati": "Name, email, phone, dates, number of people, chosen services, notes and a yes or no answer about food intolerances. We do not collect health data: we ask about intolerances in person.",
     "finiT": "Why and on what basis",
     "fini": "To answer your request and manage the booking (Article 6(1)(b) of Regulation (EU) 2016/679). Without this data we cannot book.",
     "conservazioneT": "How long",
@@ -280,5 +286,10 @@
   "popup": {
     "chiudi": "Close",
     "ok": "Got it"
+  },
+  "orari": {
+    "servizio": "Service",
+    "giorni": "Days",
+    "orario": "Time"
   }
 }

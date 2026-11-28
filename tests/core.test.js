@@ -20,7 +20,7 @@ const TODAY = '2027-05-01';
 function request(items, extra) {
   return Object.assign({
     lang: 'it', items, website: '', t0: NOW - 10000, privacy: true,
-    contact: { name: 'Anna Bianchi', email: 'anna@example.com', phone: '', notes: '' }
+    contact: { name: 'Anna Bianchi', email: 'anna@example.com', phone: '+39 333 1234567', notes: '' }
   }, extra || {});
 }
 
@@ -235,4 +235,10 @@ test('codice prenotazione: formato e prefisso', () => {
   const code = Core.makeCode(Core.codePrefix('Rifugio Larici Finto'), [0, 1, 2, 3, 4, 5, 6, 255]);
   assert.match(code, /^LAR-[2-9A-Z]{4}-[2-9A-Z]{4}$/);
   assert.equal(Core.codePrefix('Malga Ölberg'), 'OLB');
+});
+
+test('validazione: il telefono è obbligatorio', () => {
+  const c = cfg();
+  const r = Core.validateRequest(c, request([{ type: 'pasto', service: 'cena', date: '2027-07-01', slot: '19:00', persons: 2 }], { contact: { name: 'Anna', email: 'a@b.it', phone: '' } }), TODAY, NOW);
+  assert.ok(r.errors.some((e) => e.field === 'contact.phone'));
 });

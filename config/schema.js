@@ -93,6 +93,7 @@ function validate(cfg, opts = {}) {
     if (!isDate(s.dal)) fail(`stagioni.${i}.dal`, 'data non valida (AAAA-MM-GG)');
     if (!isDate(s.al)) fail(`stagioni.${i}.al`, 'data non valida (AAAA-MM-GG)');
     if (isDate(s.dal) && isDate(s.al) && s.al < s.dal) fail(`stagioni.${i}`, 'la fine viene prima dell\'inizio');
+    if (s.nome != null) text(`stagioni.${i}.nome`, s.nome, false);
   });
   // pop-up
   const PU = cfg.popup;
@@ -190,6 +191,7 @@ function validate(cfg, opts = {}) {
     if (typeof s.attivo !== 'boolean') fail(`${p}.attivo`, 'true o false');
     if (!s.attivo) return;
     days(`${p}.giorni`, s.giorni);
+    if (!TIME_RE.test(s.dalle || '') || !TIME_RE.test(s.alle || '')) fail(`${p}.dalle`, 'servono dalle e alle in formato HH:MM');
     if (!Array.isArray(s.fasce) || !s.fasce.length) fail(`${p}.fasce`, 'serve almeno una fascia');
     else s.fasce.forEach((f, k) => {
       if (!TIME_RE.test(f.ora)) fail(`${p}.fasce.${k}.ora`, 'orario HH:MM');
@@ -201,6 +203,7 @@ function validate(cfg, opts = {}) {
   if (!tv) fail('ristorazione.tavoloFuoriOrario', 'sezione mancante (usa attivo: false per spegnerla)');
   else if (tv.attivo) {
     days('ristorazione.tavoloFuoriOrario.giorni', tv.giorni);
+    if (!TIME_RE.test(tv.dalle || '') || !TIME_RE.test(tv.alle || '')) fail('ristorazione.tavoloFuoriOrario.dalle', 'servono dalle e alle in formato HH:MM');
     if (!Array.isArray(tv.fasce) || !tv.fasce.length || !tv.fasce.every((t) => TIME_RE.test(t))) fail('ristorazione.tavoloFuoriOrario.fasce', 'elenco di orari HH:MM');
     else {
       const main = ['colazione', 'pranzo', 'cena'].flatMap((m) => (R[m] && R[m].attivo ? R[m].fasce.map((f) => f.ora) : []));
@@ -244,12 +247,11 @@ function validate(cfg, opts = {}) {
   if (!C.menu || typeof C.menu.attivo !== 'boolean') fail('landing.cucina.menu.attivo', 'true o false');
   else (C.menu.piatti || []).forEach((m, i) => { text(`landing.cucina.menu.piatti.${i}.nome`, m.nome); if (!(typeof m.prezzo === 'number' && m.prezzo >= 0)) fail(`landing.cucina.menu.piatti.${i}.prezzo`, 'prezzo in euro'); });
   const F = L.foto || {};
-  ['arrivo', 'prenota'].forEach((k) => photo(`landing.foto.${k}`, F[k]));
   if (!Array.isArray(F.galleria) || F.galleria.length < 3 || F.galleria.length > 8) fail('landing.foto.galleria', 'servono da 3 a 8 foto per il carosello');
   else F.galleria.forEach((f, i) => photo(`landing.foto.galleria.${i}`, f));
-  if (!Array.isArray(F.cucina) || F.cucina.length !== 1) fail('landing.foto.cucina', 'serve esattamente 1 foto');
+  if (!Array.isArray(F.cucina) || F.cucina.length < 1 || F.cucina.length > 8) fail('landing.foto.cucina', 'servono da 1 a 8 foto');
   else F.cucina.forEach((f, i) => photo(`landing.foto.cucina.${i}`, f));
-  if (!Array.isArray(F.rifugio) || F.rifugio.length !== 2) fail('landing.foto.rifugio', 'servono esattamente 2 foto');
+  if (!Array.isArray(F.rifugio) || F.rifugio.length < 1 || F.rifugio.length > 8) fail('landing.foto.rifugio', 'servono da 1 a 8 foto');
   else F.rifugio.forEach((f, i) => photo(`landing.foto.rifugio.${i}`, f));
 
   // file di traduzione: tutte le chiavi dell'italiano devono esistere in ogni lingua

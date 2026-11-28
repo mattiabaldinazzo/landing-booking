@@ -27,7 +27,8 @@
     "cucina": "Cucina",
     "rifugio": "Rifugio",
     "prenota": "Prenota un posto",
-    "home": "Torna al rifugio"
+    "home": "Torna al rifugio",
+    "prenotaBreve": "Prenota"
   },
   "hero": {
     "titolo": "{nome} in {localita}"
@@ -59,13 +60,15 @@
     "lato": "Piatti del giorno, prezzi indicativi.",
     "prenota": "Prenota un tavolo",
     "tavolo": "Tavolo fuori orario",
-    "orari": "Orari dei pasti",
+    "orari": "Orari",
     "menu": "Menu"
   },
   "rifugio": {
     "titolo": "Il rifugio",
     "chi": "Chi siamo",
-    "orari": "Orari"
+    "orari": "Orari",
+    "stagione": "Stagione",
+    "apertoDal": "dal {dal} al {al}"
   },
   "regole": {
     "titolo": "Da sapere"
@@ -96,7 +99,7 @@
   },
   "prenota": {
     "titolo": "Prenota al {nome}",
-    "sottotitolo": "Camere, pasti e servizi in una sola richiesta. Nessun pagamento online.",
+    "sottotitolo": "Qui puoi trovare tutti i nostri servizi, compila il modulo a seguire per prenotare o richiedere informazioni.",
     "passo1": "Cosa prenoti",
     "passo2": "I tuoi dati",
     "tipi": {
@@ -129,11 +132,11 @@
     "fascia": "Orario",
     "notti": "Notti",
     "quantita": "Quantità",
-    "aggiungi": "Aggiungi alla richiesta",
+    "aggiungi": "Aggiungi al carrello",
     "rimuovi": "Rimuovi",
     "riepilogo": "La tua richiesta",
     "vuoto": "Non hai ancora aggiunto nulla.",
-    "aggiunto": "Aggiunto alla richiesta.",
+    "aggiunto": "La tua selezione è stata aggiunta al carrello, verifica all'interno del recap sulla destra. Compila il form sottostante per inoltrarci la tua richiesta.",
     "liberi": "{n} liberi",
     "esauritoBreve": "Esaurito",
     "chiusoBreve": "Chiuso",
@@ -145,16 +148,16 @@
     "scegliPartenza": "Ora scegli il giorno di partenza",
     "scegliGiorno": "Scegli il giorno",
     "nonGestita": "Su richiesta: il gestore conferma la disponibilità.",
-    "stima": "Stima {totale}",
-    "stimaNota": "Stima non vincolante, nessun pagamento online.",
+    "stima": "Totale {totale}",
+    "stimaNota": "Nessun pagamento online: salderai al rifugio.",
     "stimaParziale": "Le voci senza prezzo si pagano al rifugio.",
     "promo": "Promozione: {nome}",
     "nome": "Nome e cognome",
     "email": "Mail",
-    "telefono": "Telefono (facoltativo)",
+    "telefono": "Telefono",
     "note": "Note (facoltative)",
     "noteAiuto": "Non scrivere dati sulla salute. Per allergie e intolleranze usa la casella qui sotto.",
-    "intolleranze": "Nel gruppo ci sono allergie o intolleranze alimentari: ne parliamo di persona.",
+    "intolleranze": "Nel gruppo ci sono allergie o intolleranze alimentari. Sarà necessario avvisare lo staff una volta arrivati in loco.",
     "privacyPrima": "Ho letto l'",
     "privacyLink": "informativa privacy",
     "privacyDopo": " e accetto il trattamento dei dati per gestire la richiesta.",
@@ -164,7 +167,7 @@
     "offline": "Il server non risponde. I tuoi dati restano su questa pagina: riprova tra poco.",
     "riprovaOra": "Riprova adesso",
     "bozza": "Abbiamo ripreso la richiesta che stavi compilando.",
-    "risposta": "Il gestore risponde via mail, di solito entro un giorno.",
+    "risposta": "Risponderemo via mail, il tempo medio di attesa è di circa un giorno lavorativo.",
     "codice": "Codice prenotazione",
     "codiceNota": "Tienilo: è lo stesso in ogni mail.",
     "nuova": "Fai un'altra richiesta",
@@ -185,7 +188,10 @@
       "cambia": "Cambia la richiesta"
     },
     "contatti": "Preferisci parlare con qualcuno?",
-    "demo": "Versione dimostrativa: le richieste non partono davvero."
+    "demo": "Versione dimostrativa: le richieste non partono davvero.",
+    "sottotitolo2": "Nessun pagamento online è richiesto, salderai l'intero importo in loco.",
+    "inLoco": "Prezzo al rifugio",
+    "carrello": "Carrello"
   },
   "errori": {
     "conta": "Controlla {n} campi evidenziati.",
@@ -211,7 +217,7 @@
     "quantita_non_valida": "Scrivi una quantità valida.",
     "nome_non_valido": "Scrivi nome e cognome.",
     "email_non_valida": "Scrivi una mail con la @, per esempio nome@esempio.it.",
-    "telefono_non_valido": "Scrivi solo numeri, spazi e il prefisso con il +.",
+    "telefono_non_valido": "Scrivi il numero di telefono: solo cifre, spazi e il + del prefisso.",
     "note_troppo_lunghe": "Le note superano i 1.000 caratteri.",
     "privacy_obbligatoria": "Spunta la casella per inviare la richiesta.",
     "esaurito": "Posti finiti per alcune voci.",
@@ -251,7 +257,7 @@
     "titolareT": "Titolare del trattamento",
     "titolare": "{titolare}, {sede}. Partita IVA {piva}. Contatti: {email}, {tel}.",
     "datiT": "Quali dati raccogliamo",
-    "dati": "Nome, mail, telefono se lo indichi, date, numero di persone, servizi scelti, note e la risposta sì o no sulle intolleranze alimentari. Non raccogliamo dati sulla salute: il dettaglio delle intolleranze lo chiediamo di persona.",
+    "dati": "Nome, mail, telefono, date, numero di persone, servizi scelti, note e la risposta sì o no sulle intolleranze alimentari. Non raccogliamo dati sulla salute: il dettaglio delle intolleranze lo chiediamo di persona.",
     "finiT": "Perché e su quale base",
     "fini": "Per rispondere alla richiesta e gestire la prenotazione (articolo 6, paragrafo 1, lettera b del Regolamento UE 2016/679). Senza questi dati non possiamo prenotare.",
     "conservazioneT": "Per quanto tempo",
@@ -280,5 +286,10 @@
   "popup": {
     "chiudi": "Chiudi",
     "ok": "Ho capito"
+  },
+  "orari": {
+    "servizio": "Servizio",
+    "giorni": "Giorni",
+    "orario": "Orario"
   }
 }

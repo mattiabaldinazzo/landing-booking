@@ -170,7 +170,48 @@ function carousels() {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
     });
+    // trascinamento con il mouse (sul telefono basta il dito: lo scorrimento è nativo)
+    let drag = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.classList.add('is-dragging'); }
+      if (drag.moved) track.scrollLeft = drag.left - dx;
+    });
+    const end = (e) => {
+      if (!drag) return;
+      const moved = drag.moved;
+      const dx = e.clientX - drag.x;
+      drag = null;
+      track.classList.remove('is-dragging');
+      if (!moved) return;
+      // un trascinamento di almeno un sesto della foto passa alla foto vicina
+      const w = track.clientWidth || 1;
+      const target = Math.abs(dx) > w / 6 ? current + (dx < 0 ? 1 : -1) : current;
+      go(target);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
     mark(0);
+  });
+}
+
+/* ---------------------------------------------------------------- schede scorrevoli (camere su telefono)
+   La scheda visibile solo in parte è sfocata finché non entra quasi tutta nello schermo. */
+function hscroll() {
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('[data-hscroll]').forEach((box) => {
+    const items = box.querySelectorAll('[data-hscroll-item]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.target.classList.toggle('is-peek', en.intersectionRatio < 0.9 && matchMedia('(max-width: 1023px)').matches));
+    }, { root: box, threshold: [0, 0.5, 0.9, 1] });
+    items.forEach((it) => io.observe(it));
   });
 }
 
@@ -179,5 +220,6 @@ rememberChoice();
 const data = readData();
 suggest(data);
 carousels();
+hscroll();
 popup(data);
 html.dataset.siteReady = '';

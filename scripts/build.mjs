@@ -85,7 +85,7 @@ const pipeline = await createImagePipeline({
   maxKb: cfg.sito.immagini.pesoMaxKb
 });
 const F = cfg.landing.foto;
-const photoFiles = new Set([...F.galleria, F.arrivo, F.prenota, ...F.cucina, ...F.rifugio].map((p) => p.file));
+const photoFiles = new Set([...F.galleria, ...F.cucina, ...F.rifugio].map((p) => p.file));
 for (const r of cfg.camere || []) for (const f of r.foto) photoFiles.add(f.file);
 const photos = {};
 process.stdout.write('Immagini: ');

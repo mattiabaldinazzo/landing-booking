@@ -45,9 +45,10 @@ module.exports = {
   lingue: ['it', 'en', 'de'],
 
   // Stagioni di apertura (più intervalli). Fuori stagione la prenotazione si chiude da sola.
+  // nome: come appare nella card "Stagione" (es. Inverno, Estate)
   stagioni: [
-    { dal: '2026-12-20', al: '2027-04-06' },
-    { dal: '2027-06-12', al: '2027-09-26' }
+    { dal: '2026-12-20', al: '2027-04-06', nome: { it: 'Inverno', en: 'Winter', de: 'Winter' } },
+    { dal: '2027-06-12', al: '2027-09-26', nome: { it: 'Estate', en: 'Summer', de: 'Sommer' } }
   ],
   /*
     Pop-up al centro dello schermo (sfondo sfocato), che il visitatore chiude con un tocco.
@@ -197,13 +198,14 @@ module.exports = {
 
   /*
     Ristorazione: colazione, pranzo, cena e tavolo fuori orario.
-    giorni: 0 = domenica ... 6 = sabato. prezzoPersona: facoltativo, per la stima.
+    giorni: 0 = domenica ... 6 = sabato. prezzoPersona: facoltativo, per il totale.
+    dalle / alle: orario mostrato nella tabella "Orari" della sezione cucina.
   */
   ristorazione: {
-    colazione: { attivo: true, giorni: [0, 1, 2, 3, 4, 5, 6], fasce: [{ ora: '07:00', capienza: 40 }, { ora: '08:00', capienza: 40 }], prezzoPersona: null },
-    pranzo: { attivo: true, giorni: [0, 2, 3, 4, 5, 6], fasce: [{ ora: '12:00', capienza: 50 }, { ora: '13:30', capienza: 50 }], prezzoPersona: null },
-    cena: { attivo: true, giorni: [0, 1, 2, 3, 4, 5, 6], fasce: [{ ora: '19:00', capienza: 45 }], prezzoPersona: 28 },
-    tavoloFuoriOrario: { attivo: true, giorni: [0, 2, 3, 4, 5, 6], fasce: ['15:00', '16:00', '17:00'], tavoliPerFascia: 3, personeMaxTavolo: 6 }
+    colazione: { attivo: true, dalle: '07:00', alle: '09:00', giorni: [0, 1, 2, 3, 4, 5, 6], fasce: [{ ora: '07:00', capienza: 40 }, { ora: '08:00', capienza: 40 }], prezzoPersona: null },
+    pranzo: { attivo: true, dalle: '12:00', alle: '14:30', giorni: [0, 2, 3, 4, 5, 6], fasce: [{ ora: '12:00', capienza: 50 }, { ora: '13:30', capienza: 50 }], prezzoPersona: null },
+    cena: { attivo: true, dalle: '19:00', alle: '21:00', giorni: [0, 1, 2, 3, 4, 5, 6], fasce: [{ ora: '19:00', capienza: 45 }], prezzoPersona: 28 },
+    tavoloFuoriOrario: { attivo: true, dalle: '15:00', alle: '18:00', giorni: [0, 2, 3, 4, 5, 6], fasce: ['15:00', '16:00', '17:00'], tavoliPerFascia: 3, personeMaxTavolo: 6 }
   },
 
   mail: {
@@ -297,15 +299,16 @@ module.exports = {
         { file: 'alpe-prati.jpg', alt: { it: 'Altopiano di prati verdi con le montagne all\'orizzonte', en: 'Plateau of green meadows with mountains on the horizon', de: 'Hochebene mit grünen Wiesen und Bergen am Horizont' } },
         { file: 'scarponi-fiori.jpg', alt: { it: 'Vecchi scarponi da montagna usati come vasi per fiori rosa', en: 'Old mountain boots used as pots for pink flowers', de: 'Alte Bergschuhe als Töpfe für rosa Blumen' } }
       ],
-      arrivo: { file: 'sentiero-prati.jpg', alt: { it: 'Sentiero tra i prati verso le baite sotto una parete di roccia', en: 'Trail through meadows towards the huts below a rock face', de: 'Weg durch Wiesen zu den Hütten unter einer Felswand' } },
+      // Carosello della sezione cucina (da 1 a 8 foto)
       cucina: [
-        { file: 'canederli.jpg', alt: { it: 'Canederli con funghi di bosco su un piatto bianco', en: 'Bread dumplings with forest mushrooms on a white plate', de: 'Knödel mit Waldpilzen auf weißem Teller' } }
+        { file: 'canederli.jpg', alt: { it: 'Canederli con funghi di bosco su un piatto bianco', en: 'Bread dumplings with forest mushrooms on a white plate', de: 'Knödel mit Waldpilzen auf weißem Teller' } },
+        { file: 'kaiserschmarrn.jpg', alt: { it: 'Kaiserschmarrn con frutti rossi e composta di mele', en: 'Kaiserschmarrn with red berries and apple sauce', de: 'Kaiserschmarrn mit roten Beeren und Apfelmus' } }
       ],
+      // Carosello della sezione rifugio (da 1 a 8 foto)
       rifugio: [
         { file: 'stube.jpg', alt: { it: 'Stube in legno con tavoli, sedie intagliate e finestre con tende rosse', en: 'Wooden parlour with tables, carved chairs and red-curtained windows', de: 'Holzstube mit Tischen, geschnitzten Stühlen und roten Vorhängen' } },
         { file: 'sala-finestra.jpg', alt: { it: 'Sala con tavolo lungo e una grande finestra sulla montagna', en: 'Room with a long table and a large window on the mountain', de: 'Raum mit langem Tisch und großem Fenster zum Berg' } }
-      ],
-      prenota: { file: 'alpe-prati.jpg', alt: { it: 'Altopiano di prati verdi con le montagne all\'orizzonte', en: 'Plateau of green meadows with mountains on the horizon', de: 'Hochebene mit grünen Wiesen und Bergen am Horizont' } }
+      ]
     }
   }
 };

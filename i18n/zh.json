@@ -27,7 +27,8 @@
     "cucina": "餐饮",
     "rifugio": "小屋",
     "prenota": "预订床位",
-    "home": "返回小屋主页"
+    "home": "返回小屋主页",
+    "prenotaBreve": "预订"
   },
   "hero": {
     "titolo": "{localita}的{nome}"
@@ -59,13 +60,15 @@
     "lato": "每日菜品，价格仅供参考。",
     "prenota": "预订餐桌",
     "tavolo": "非用餐时段餐桌",
-    "orari": "用餐时间",
+    "orari": "时间",
     "menu": "菜单"
   },
   "rifugio": {
     "titolo": "小屋",
     "chi": "关于我们",
-    "orari": "时间"
+    "orari": "时间",
+    "stagione": "营业季",
+    "apertoDal": "{dal} 至 {al}"
   },
   "regole": {
     "titolo": "须知"
@@ -96,7 +99,7 @@
   },
   "prenota": {
     "titolo": "在{nome}预订",
-    "sottotitolo": "客房、餐食和服务一次申请。无需在线付款。",
+    "sottotitolo": "这里有我们的全部服务，请填写下方表单进行预订或咨询。",
     "passo1": "预订内容",
     "passo2": "你的信息",
     "tipi": {
@@ -129,11 +132,11 @@
     "fascia": "时间",
     "notti": "晚数",
     "quantita": "数量",
-    "aggiungi": "加入申请",
+    "aggiungi": "加入购物车",
     "rimuovi": "移除",
     "riepilogo": "你的申请",
     "vuoto": "你还没有添加任何项目。",
-    "aggiunto": "已加入申请。",
+    "aggiunto": "你的选择已加入购物车，请在右侧摘要中核对。填写下方表单把申请发给我们。",
     "liberi": "剩余 {n}",
     "esauritoBreve": "已满",
     "chiusoBreve": "关闭",
@@ -145,16 +148,16 @@
     "scegliPartenza": "现在选择离开日期",
     "scegliGiorno": "选择日期",
     "nonGestita": "按需提供：由管理员确认是否可行。",
-    "stima": "估价 {totale}",
-    "stimaNota": "估价仅供参考，无需在线付款。",
+    "stima": "合计 {totale}",
+    "stimaNota": "无需在线付款：在小屋现场付款。",
     "stimaParziale": "未标价的项目在小屋现场付款。",
     "promo": "优惠：{nome}",
     "nome": "姓名",
     "email": "邮箱",
-    "telefono": "电话（选填）",
+    "telefono": "电话",
     "note": "备注（选填）",
     "noteAiuto": "请勿填写健康信息。如有过敏或不耐受，请勾选下方选项。",
-    "intolleranze": "团队中有人有食物过敏或不耐受：我们当面沟通。",
+    "intolleranze": "团队中有人有食物过敏或不耐受。到达时请告知工作人员。",
     "privacyPrima": "我已阅读",
     "privacyLink": "隐私说明",
     "privacyDopo": "，并同意为处理本申请使用我的数据。",
@@ -164,7 +167,7 @@
     "offline": "服务器无响应。你填写的信息仍保留在本页面，请稍后重试。",
     "riprovaOra": "立即重试",
     "bozza": "已恢复你之前填写的申请。",
-    "risposta": "管理员会通过邮件回复，通常在一天内。",
+    "risposta": "我们会通过邮件回复，平均等待时间约为一个工作日。",
     "codice": "预订编号",
     "codiceNota": "请保存：每封邮件中的编号都相同。",
     "nuova": "再提交一个申请",
@@ -185,7 +188,10 @@
       "cambia": "修改申请"
     },
     "contatti": "想直接和我们沟通？",
-    "demo": "演示版本：申请不会真正发送。"
+    "demo": "演示版本：申请不会真正发送。",
+    "sottotitolo2": "无需在线付款，全部费用到店支付。",
+    "inLoco": "现场付款",
+    "carrello": "购物车"
   },
   "errori": {
     "conta": "请检查标出的 {n} 个字段。",
@@ -211,7 +217,7 @@
     "quantita_non_valida": "请填写有效数量。",
     "nome_non_valido": "请填写姓名。",
     "email_non_valida": "请填写带 @ 的邮箱地址，例如 name@example.com。",
-    "telefono_non_valido": "只能填写数字、空格和国际区号前的 +。",
+    "telefono_non_valido": "请填写电话号码：只能使用数字、空格和国际区号前的 +。",
     "note_troppo_lunghe": "备注超过 1000 个字符。",
     "privacy_obbligatoria": "请勾选此项以发送申请。",
     "esaurito": "部分项目已满。",
@@ -251,7 +257,7 @@
     "titolareT": "数据控制者",
     "titolare": "{titolare}，{sede}。增值税号 {piva}。联系方式：{email}，{tel}。",
     "datiT": "我们收集哪些数据",
-    "dati": "姓名、邮箱、电话（如你填写）、日期、人数、所选服务、备注，以及是否有食物不耐受的回答。我们不收集健康数据：不耐受的具体情况当面沟通。",
+    "dati": "姓名、邮箱、电话、日期、人数、所选服务、备注，以及是否有食物不耐受的回答。我们不收集健康数据：不耐受的具体情况当面沟通。",
     "finiT": "目的和法律依据",
     "fini": "用于回复你的申请并管理预订（欧盟第 2016/679 号条例第 6 条第 1 款 b 项）。没有这些数据我们无法完成预订。",
     "conservazioneT": "保存多久",
@@ -280,5 +286,10 @@
   "popup": {
     "chiudi": "关闭",
     "ok": "知道了"
+  },
+  "orari": {
+    "servizio": "服务",
+    "giorni": "日期",
+    "orario": "时间"
   }
 }
