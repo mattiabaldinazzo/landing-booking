@@ -1,0 +1,118 @@
+/*
+  Script comune a tutte le pagine:
+  - selettore della lingua (tastiera, ARIA, chiusura con Esc o tocco fuori);
+  - scelta della lingua salvata nel localStorage (sempre dentro try/catch);
+  - alla prima visita propone la lingua del browser, se e' attiva e diversa da quella della pagina,
+    con una riga nella pagina (non copre nulla);
+  - avviso fuori stagione nell'hero.
+*/
+const html = document.documentElement;
+
+function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* storage non disponibile */ } }
+function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+function readData() {
+  const el = document.getElementById('site-data');
+  if (!el) return null;
+  try { return JSON.parse(el.textContent); } catch (e) { return null; }
+}
+
+/* ---------------------------------------------------------------- selettore lingua */
+function picker() {
+  const root = document.querySelector('[data-lp]');
+  if (!root) return;
+  const btn = root.querySelector('.lp__btn');
+  const menu = root.querySelector('.lp__menu');
+  const opts = () => [...menu.querySelectorAll('a')];
+  const open = (focusFirst) => {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    if (focusFirst) (menu.querySelector('[aria-current="true"]') || opts()[0]).focus();
+  };
+  const close = (refocus) => {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (refocus) btn.focus();
+  };
+  btn.addEventListener('click', () => (menu.hidden ? open(false) : close(false)));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); }
+  });
+  menu.addEventListener('keydown', (e) => {
+    const list = opts();
+    const i = list.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); }
+    else if (e.key === 'Tab') close(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
+  document.addEventListener('pointerdown', (e) => { if (!root.contains(e.target)) close(false); });
+  document.addEventListener('focusin', (e) => { if (!root.contains(e.target)) close(false); });
+}
+
+// Ogni link di lingua (selettore, footer, proposta) salva la scelta
+function rememberChoice() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[hreflang]');
+    if (a && a.getAttribute('hreflang')) store('lang', a.getAttribute('hreflang'));
+  });
+}
+
+/* ---------------------------------------------------------------- proposta della lingua del browser */
+function suggest(data) {
+  const slot = document.querySelector('[data-lang-notice]');
+  if (!data || !slot || read('lang')) return;
+  const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  let want = null;
+  for (const p of prefs) {
+    const code = String(p).toLowerCase().split('-')[0];
+    if (data.langs.includes(code)) { want = code; break; }
+  }
+  if (!want || want === data.lang) { store('lang', data.lang); return; }
+  const s = data.suggest[want];
+  const name = data.names[want];
+  const rest = location.pathname.split(`/${data.lang}/`)[1] || '';
+  slot.lang = want;
+  slot.textContent = `${s.text.replace('{lingua}', name)} `;
+  const go = document.createElement('a');
+  go.className = 'link';
+  go.href = `${data.base}${want}/${rest}`;
+  go.hreflang = want;
+  go.textContent = s.go.replace('{lingua}', name);
+  slot.append(go);
+  slot.hidden = false;
+  // chi resta sulla pagina ha scelto questa lingua: la proposta non torna
+  store('lang', data.lang);
+}
+
+/* ---------------------------------------------------------------- avviso fuori stagione */
+function todayIn(tz) {
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+
+function season(data) {
+  const el = document.querySelector('[data-season-notice]');
+  if (!el || !data) return;
+  const today = todayIn('Europe/Rome');
+  if (data.seasons.some((s) => today >= s.dal && today <= s.al)) return;
+  const next = data.seasons.map((s) => s.dal).filter((d) => d > today).sort()[0];
+  let text = data.offSeason;
+  if (next) {
+    const [y, m, d] = next.split('-').map(Number);
+    const when = new Intl.DateTimeFormat(data.locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
+    text += ' ' + data.reopen.replace('{data}', when);
+  }
+  el.textContent = text;
+  el.hidden = false;
+}
+
+picker();
+rememberChoice();
+const data = readData();
+season(data);
+suggest(data);
+html.dataset.siteReady = '';

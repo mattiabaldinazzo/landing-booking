@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #efe9e0; color: #22261f; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  header, main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  h1 { font-weight: 400; font-size: 24px; margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  a, button, select { min-height: 44px; }
+  a { color: #2e5b44; display: inline-flex; align-items: center; }
+  select, button { font: inherit; border-radius: 4px; border: 1px solid #8a8a80; background: #fff; color: #22261f; padding: 0 12px; }
+  .info { font-size: 14px; color: #5a5c53; }
+  .card { background: #fff; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .card h2 { font-size: 18px; margin: 0; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .st { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: #e2d9cb; white-space: nowrap; }
+  .st.confermata { background: #2e5b44; color: #fff; }
+  .st.in_attesa { background: #f3d9a4; }
+  .st.lista_attesa { background: #d7e4f5; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .primary { background: #2e5b44; color: #fff; border-color: #2e5b44; }
+  .alert { background: #fbe9e2; padding: 8px 12px; border-radius: 4px; margin-top: 8px; }
+  #msg:empty { display: none; }
+  :focus-visible { outline: 2px solid #2e5b44; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pannello prenotazioni</h1>
+  <div class="bar">
+    <label for="filter" class="info">Mostra</label>
+    <select id="filter">
+      <option value="prossimi">Oggi e prossimi giorni</option>
+      <option value="oggi">Solo oggi</option>
+      <option value="in_attesa">Da confermare</option>
+      <option value="lista_attesa">Lista d'attesa</option>
+      <option value="confermata">Confermate</option>
+      <option value="rifiutata">Rifiutate</option>
+      <option value="annullata">Annullate</option>
+      <option value="archiviata">Archiviate</option>
+      <option value="tutte">Tutte</option>
+    </select>
+    <a id="arrivi" target="_blank" rel="noopener">Lista arrivi di oggi</a>
+    <a href="<?= sheetUrl ?>" target="_blank" rel="noopener">Apri il Foglio</a>
+  </div>
+  <p class="info" id="stats"></p>
+  <p id="msg" class="alert" role="status" aria-live="polite"></p>
+</header>
+<main id="list" aria-live="polite"></main>
+<script>
+  var DATA = <?!= data.replace(/</g, '\\u003c') ?>;
+  var SELF = <?!= JSON.stringify(selfUrl).replace(/</g, '\\u003c') ?>;
+  var LABEL = { in_attesa: 'da confermare', confermata: 'confermata', rifiutata: 'rifiutata', annullata: 'annullata', lista_attesa: "lista d'attesa", archiviata: 'archiviata' };
+  var ACTIONS = { in_attesa: [['confermata', 'Conferma', 1], ['rifiutata', 'Rifiuta']], confermata: [['annullata', 'Annulla']], lista_attesa: [['confermata', 'Conferma', 1], ['archiviata', 'Archivia']] };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function msg(t) { document.getElementById('msg').textContent = t || ''; }
+  function render(d) {
+    DATA = d;
+    document.getElementById('stats').textContent = 'Mail rimaste oggi: ' + d.quota + (d.queue ? ' · in coda: ' + d.queue : '') + ' · ' + d.list.length + ' richieste';
+    document.getElementById('arrivi').href = SELF + '?view=arrivi&data=' + d.today;
+    var html = d.list.map(function (g) {
+      var acts = (ACTIONS[g.stato] || []).map(function (a) { return '<button type="button" class="' + (a[2] ? 'primary' : '') + '" data-code="' + esc(g.code) + '" data-to="' + a[0] + '">' + a[1] + '</button>'; }).join('');
+      return '<article class="card"><h2><span>' + esc(g.code) + ' · ' + esc(g.nome) + '</span><span class="st ' + esc(g.stato) + '">' + esc(LABEL[g.stato] || g.stato) + '</span></h2>' +
+        '<ul>' + g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
+        '<p class="info"><a href="mailto:' + esc(g.email) + '">' + esc(g.email) + '</a>' + (g.telefono ? ' · <a href="tel:' + esc(g.telefono.replace(/\s+/g, '')) + '">' + esc(g.telefono) + '</a>' : '') +
+        ' · ' + esc(g.lingua) + (g.intolleranze ? ' · <strong>allergie o intolleranze</strong>' : '') + (g.stima ? ' · stima ' + g.stima.toFixed(2) + ' €' : '') + '</p>' +
+        (g.note ? '<p>Note: ' + esc(g.note) + '</p>' : '') + (g.nota ? '<p class="info">Nota gestore: ' + esc(g.nota) + '</p>' : '') +
+        (acts ? '<div class="actions">' + acts + '</div>' : '') + '</article>';
+    }).join('');
+    document.getElementById('list').innerHTML = html || '<p>Nessuna richiesta.</p>';
+  }
+  function load() {
+    msg('Carico');
+    google.script.run.withSuccessHandler(function (d) { msg(''); render(d); }).withFailureHandler(function () { msg('Connessione assente o lenta. Riprova.'); }).panelList(document.getElementById('filter').value);
+  }
+  function decide(code, to, force) {
+    var note = to === 'archiviata' ? '' : (prompt('Nota per il cliente (facoltativa):', '') || '');
+    msg('Salvo');
+    google.script.run.withSuccessHandler(function (r) {
+      if (r.ok) { msg('Fatto: ' + code + ' ' + (LABEL[r.status] || r.status) + '.'); load(); return; }
+      if (r.error === 'oltre_capienza') {
+        if (confirm('Attenzione: oltre la capienza per ' + r.text + '. Confermare comunque?')) decide(code, to, true);
+        else msg('Non confermata.');
+        return;
+      }
+      msg('Non riuscito: ' + r.error);
+    }).withFailureHandler(function () { msg('Connessione assente o lenta. Riprova.'); }).panelSetStatus(code, to, note, force === true);
+  }
+  document.getElementById('filter').addEventListener('change', load);
+  document.getElementById('list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-code]');
+    if (b) decide(b.getAttribute('data-code'), b.getAttribute('data-to'), false);
+  });
+  render(DATA);
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+.work/
+.taste-skill/
+shots/
+apps-script/.clasp.json
+.clasprc.json
+*.log
+.DS_Store

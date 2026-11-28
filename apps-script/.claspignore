@@ -1,0 +1,5 @@
+# clasp pubblica solo i file del progetto Apps Script
+**/**
+!appsscript.json
+!*.js
+!*.html

@@ -1,0 +1,126 @@
+/*
+  CSS del sito, caricato dopo il kit (system.css, layout.css, motion.css).
+  Palette "clay-pine" (taste-skill): fondo pietra calda e verde pino.
+  Font: solo di sistema, per vincolo del progetto (nessun font remoto), con copertura cinese e giapponese.
+*/
+:root {
+  --p-bg: #efe9e0; --p-surface: #e2d9cb; --p-ink: #22261f; --p-muted: #5a5c53;
+  --p-accent: #2e5b44; --p-accent-ink: #ffffff; --p-action: #2e5b44; --p-action-ink: #ffffff;
+  --p-inv-bg: #22261f; --p-inv-surface: #2e322a; --p-inv-ink: #efe9e0; --p-inv-muted: #a19e96;
+  --p-inv-accent: #efe9e0; --p-inv-accent-ink: #22261f; --p-inv-action: #efe9e0; --p-inv-action-ink: #22261f;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, "Noto Serif",
+    "Songti SC", "Noto Serif CJK SC", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans",
+    "Microsoft YaHei", "Yu Gothic UI", "Noto Sans CJK SC", sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+}
+/* il giapponese preferisce i font giapponesi, il cinese quelli cinesi */
+:lang(ja) {
+  --font-text: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+}
+:lang(zh) {
+  --font-text: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", serif;
+}
+:is(:lang(zh), :lang(ja)) :is(h1, h2, h3, .type-moment, .footer__address) { letter-spacing: 0; }
+
+/* rapporti delle foto (al posto degli attributi style, vietati dalla CSP) */
+.r-43 { --pl-r: 1.3333; }
+.r-45 { --pl-r: .8; }
+.r-11 { --pl-r: 1; }
+.hero__bg { --ly-pos: 50% 58%; }
+
+/* hero: avviso fuori stagione sopra il titolo, una riga ferma da 14px */
+.hero__notice { font-size: var(--t-small); line-height: 20px; color: var(--ink); margin: 0 0 var(--s-3); max-width: 62ch; }
+.hero__notice[hidden] { display: none; }
+
+/* momento tipografico: la localita' scritta in grande sotto il titolo di "Come arrivare" */
+.type-moment { font: var(--display-weight) clamp(44px, 6.4vw, 96px)/1.02 var(--font-display); letter-spacing: -0.03em; margin: var(--s-3) 0 var(--s-6); }
+.type-moment a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px; text-decoration-color: transparent; transition: text-decoration-color var(--dur) var(--ease); }
+.type-moment a:hover, .type-moment a:focus-visible { text-decoration-color: currentColor; }
+/* i link restano "inline": la sottolineatura disegnata dal kit e' una linea nel testo, non un fondo */
+.link, .link--arrow { display: inline; }
+.link::after { margin-left: var(--s-2); }
+.link--arrow .m-arrow { margin-left: var(--s-2); vertical-align: -1px; }
+.visit__links { display: grid; gap: var(--s-2); margin: 0; }
+.visit__routes > li { display: block; min-height: 44px; padding-block: var(--s-3); line-height: 24px; }
+#arrivare .visit--card { gap: var(--s-4); }
+
+/* camere: titolo come prima cella a sinistra, poi le tipologie, tutte alte uguali */
+.rooms { align-items: stretch; }
+@media (max-width: 639px) { #camere { --hm: 3; } .rooms > .tile { grid-column: 1 / -1; } }
+.rooms__head { display: grid; gap: var(--s-4); align-content: start; }
+.rooms__head > p:not(.t-label) { color: var(--ink); }
+.rooms__head .t-label { margin-top: var(--s-3); }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; }
+.rules > li { padding-block: var(--s-2); border-bottom: 1px solid var(--line); line-height: 24px; }
+.tile .link--arrow { margin-top: var(--s-1); align-self: start; justify-self: start; }
+.link--arrow { white-space: nowrap; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.link--arrow::after { content: none; }
+.link--arrow .m-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur) var(--ease); }
+a:hover > .link--arrow .m-arrow, .link--arrow:hover .m-arrow { transform: translateX(3px); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .rooms > .tile { grid-column: span 6; }
+  .rooms > .rooms__head { grid-column: 1 / -1; }
+  #camere { height: auto; min-height: 100svh; }
+}
+
+/* pannello del menu "Camere": foto delle camere */
+.menu-card .panel { aspect-ratio: 16 / 9; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+.menu-card .panel img { width: 100%; height: 100%; object-fit: cover; }
+
+/* cucina */
+.menu { display: grid; gap: var(--s-6); align-content: start; }
+.rows--times .rows__value { color: var(--ink); }
+
+/* footer sul colore del rifugio */
+.footer__contacts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
+.footer__contacts .link::after { content: none; }
+.seasons { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.ground-brand a:not(.btn) { color: var(--ink); }
+.ground-brand :focus-visible { outline-color: var(--p-accent-ink); }
+.closing__links h3 { font: 500 var(--t-label)/16px var(--font-text); letter-spacing: 0; }
+
+/* riga legale: CIN, lingue attive come link di testo, privacy, crediti */
+.footer__legal { align-items: baseline; font-size: var(--t-small); }
+.legal__ids { display: inline-flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.legal__langs { display: inline-flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.legal__langs a, .footer__legal > a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.legal__langs a[aria-current="true"] { text-decoration-color: currentColor; font-weight: 500; }
+.credits-link { flex-basis: 100%; display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.ground-brand .credits-link { color: var(--ink); }
+.credits__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+
+/* selettore della lingua: pillola compatta con icona mondo, codice e freccia */
+.lp { position: relative; flex: none; }
+.lp__btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; min-width: 44px; padding: 0 var(--s-3);
+  border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink);
+  font: 500 14px/1 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.lp__btn::before { content: ""; position: absolute; inset: -4px 0; }
+.lp__btn:hover { background: var(--surface); border-color: var(--ink); }
+.lp__globe { width: 16px; height: 16px; }
+.lp__chev { width: 12px; height: 12px; opacity: .7; transition: transform var(--dur) var(--ease); }
+.lp__btn[aria-expanded="true"] .lp__chev { transform: rotate(180deg); }
+.lp__menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 200px; margin: 0; padding: var(--s-2); list-style: none;
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-md); box-shadow: 0 12px 32px rgb(0 0 0 / .12);
+}
+.lp__menu[hidden] { display: none; }
+.lp__opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 44px; padding: 0 var(--s-3); border-radius: var(--r-sm); color: var(--ink); font-size: 16px; }
+.lp__opt:hover, .lp__opt:focus-visible { background: var(--surface); }
+.lp__opt[aria-current="true"] { font-weight: 500; }
+.lp__check { width: 16px; height: 16px; color: var(--accent); }
+@media (min-width: 1024px) { .nav__bar > .lp { margin-left: var(--s-2); } }
+@media (max-width: 1023px) {
+  .nav__bar > .lp { margin-left: auto; }
+  .nav:not(.is-open) .nav__actions { margin-left: 0; }
+  .nav__bar > .nav__toggle { margin-left: 0; }
+  .lp__btn { height: 44px; }
+}
+@media (max-width: 639px) { .lp__menu { position: fixed; left: var(--gut); right: var(--gut); top: calc(var(--nav) + 8px); min-width: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .lp__chev, .type-moment a { transition: none; } }

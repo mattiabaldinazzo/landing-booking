@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: #efe9e0; color: #22261f; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-weight: 400; font-size: 26px; margin: 0 0 8px; }
+  .code { font-size: 22px; letter-spacing: 1px; font-weight: 600; }
+  ul { padding-left: 20px; }
+  label { display: block; font-weight: 500; margin: 16px 0 6px; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 96px; font: inherit; padding: 10px; border: 1px solid #8a8a80; border-radius: 4px; }
+  button { min-height: 48px; padding: 0 20px; border-radius: 4px; font: 500 16px/1 inherit; cursor: pointer; margin-top: 16px; }
+  .primary { background: #2e5b44; color: #fff; border: 0; }
+  .danger { background: #fff; color: #22261f; border: 1px solid #22261f; }
+  .alert { background: #fbe9e2; padding: 12px; border-radius: 4px; margin-top: 16px; }
+  .ok { background: #2e5b44; color: #fff; padding: 16px; border-radius: 4px; margin-top: 16px; }
+  :focus-visible { outline: 2px solid #2e5b44; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<? if (state === 'ok') { ?>
+  <h1><?= action === 'conferma' ? 'Conferma la richiesta' : action === 'archivia' ? 'Archivia il prospect' : 'Rifiuta la richiesta' ?></h1>
+  <p class="code"><?= code ?></p>
+  <p><?= who ?></p>
+  <ul><? for (var i = 0; i < items.length; i++) { ?><li><?= items[i] ?></li><? } ?></ul>
+  <form id="f">
+    <label for="note">Nota per il cliente (facoltativa)</label>
+    <textarea id="note" maxlength="1000"></textarea>
+    <button class="<?= action === 'conferma' ? 'primary' : 'danger' ?>" type="submit" id="go"><?= action === 'conferma' ? 'Conferma' : action === 'archivia' ? 'Archivia' : 'Rifiuta' ?></button>
+  </form>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <script>
+    var token = <?!= JSON.stringify(token).replace(/</g, '\\u003c') ?>;
+    var busy = false;
+    function show(html, cls) { var m = document.getElementById('msg'); m.className = cls || ''; m.innerHTML = html; }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function send(force) {
+      if (busy) return;
+      busy = true;
+      document.getElementById('go').disabled = true;
+      show('Invio in corso');
+      google.script.run.withSuccessHandler(function (r) {
+        busy = false;
+        document.getElementById('go').disabled = false;
+        if (r.ok) { document.getElementById('f').remove(); show('Fatto: stato "' + esc(r.status) + '". ' + (r.mail === 'nessuna' ? '' : 'Il cliente riceve la mail con l\'esito.'), 'ok'); return; }
+        if (r.error === 'oltre_capienza') {
+          show('<p><strong>Attenzione: oltre la capienza.</strong> ' + esc(r.text) + '</p><button class="primary" type="button" id="force">Conferma comunque</button>', 'alert');
+          document.getElementById('force').onclick = function () { send(true); };
+          return;
+        }
+        var why = { gia_gestita: 'La richiesta è già stata gestita.', scaduto: 'Il link è scaduto: usa il pannello o il Foglio.', non_trovata: 'Richiesta non trovata.', occupato: 'Server occupato, riprova tra qualche secondo.' };
+        show(esc(why[r.error] || 'Operazione non riuscita.'), 'alert');
+      }).withFailureHandler(function () {
+        busy = false;
+        document.getElementById('go').disabled = false;
+        show('Connessione assente o lenta. Riprova.', 'alert');
+      }).apiDecide(token, document.getElementById('note').value, force === true);
+    }
+    document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); send(false); });
+  </script>
+<? } else if (state === 'gia_gestita') { ?>
+  <h1>Richiesta già gestita</h1>
+  <p class="code"><?= code ?></p>
+  <p>Stato attuale: <?= status ?>. Per cambiarlo usa il pannello o il Foglio.</p>
+<? } else if (state === 'scaduto') { ?>
+  <h1>Link scaduto</h1>
+  <p>Per sicurezza i pulsanti delle mail scadono. Usa il pannello o cambia lo stato nel Foglio.</p>
+<? } else if (state === 'non_trovata') { ?>
+  <h1>Richiesta non trovata</h1>
+<? } else { ?>
+  <h1>Link non valido</h1>
+<? } ?>
+</main>
+</body>
+</html>
