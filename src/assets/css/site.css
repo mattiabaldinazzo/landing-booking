@@ -143,8 +143,9 @@ main > section.home-hero > .wrap.home-hero__grid { display: grid; align-items: c
 .btn { gap: var(--s-2); }
 .btn .ic { width: 18px; height: 18px; flex: none; }
 .btn-group { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.btn-group > .btn { height: var(--btn-h); }
 .btn--secondary { background: var(--white) !important; border-color: var(--line-strong) !important; }
-@media (max-width: 639px) { .btn-group > .btn { flex: 1 1 100%; justify-content: center; } }
+@media (max-width: 639px) { .btn-group > .btn { flex: 1 1 100%; justify-content: center; height: auto; min-height: 48px; } .site-footer__cta > .btn { width: 100%; justify-content: center; } }
 
 .link--arrow { white-space: nowrap; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; }
 .link--arrow::after { content: none; }
