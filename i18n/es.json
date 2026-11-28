@@ -46,7 +46,7 @@
   "camere": {
     "titolo": "Habitaciones y precios",
     "lato": "Desayuno incluido. Precios por persona y noche.",
-    "posti": "{n} plazas",
+    "posti": "{n} plazas en total",
     "postiCamera": "De {min} a {max} personas",
     "prezzo": "{prezzo} por persona y noche",
     "prenota": "Reservar esta habitación",
@@ -276,5 +276,9 @@
     "prec": "Foto anterior",
     "succ": "Foto siguiente",
     "foto": "Foto {n} de {tot}"
+  },
+  "popup": {
+    "chiudi": "Cerrar",
+    "ok": "Entendido"
   }
 }

@@ -43,7 +43,7 @@ export function head(ctx, page) {
 <meta property="og:locale" content="${esc(t(ctx, 'meta.locale').replace('-', '_'))}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}${assets.favicon}" type="image/svg+xml">
-<meta name="theme-color" content="#f4f1ec">
+<meta name="theme-color" content="#fbf9f5">
 <link rel="canonical" href="${esc(canonical)}">
 ${alt}
 <link rel="alternate" hreflang="x-default" href="${esc(xdefault)}">
@@ -154,7 +154,6 @@ function siteData(ctx) {
   return {
     lang, base, langs: cfg.lingue, seasons: cfg.stagioni,
     names: Object.fromEntries(cfg.lingue.map((l) => [l, i18n[l].meta.nome])),
-    offSeason: pickL(cfg.avvisoFuoriStagione),
     reopen: t(ctx, 'stagione.riapre'),
     locale: t(ctx, 'meta.locale'),
     carousel: { photo: t(ctx, 'carosello.foto') },

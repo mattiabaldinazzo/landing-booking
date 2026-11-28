@@ -22,7 +22,7 @@
     "vai": "Apri in {lingua}"
   },
   "nav": {
-    "arrivare": "Arrivare",
+    "arrivare": "Come arrivare",
     "camere": "Camere",
     "cucina": "Cucina",
     "rifugio": "Rifugio",
@@ -46,7 +46,7 @@
   "camere": {
     "titolo": "Camere e prezzi",
     "lato": "Colazione inclusa. Prezzi a persona per notte.",
-    "posti": "{n} posti",
+    "posti": "{n} posti in totale",
     "postiCamera": "Da {min} a {max} persone",
     "prezzo": "{prezzo} a persona per notte",
     "prenota": "Prenota questa camera",
@@ -276,5 +276,9 @@
     "prec": "Foto precedente",
     "succ": "Foto successiva",
     "foto": "Foto {n} di {tot}"
+  },
+  "popup": {
+    "chiudi": "Chiudi",
+    "ok": "Ho capito"
   }
 }

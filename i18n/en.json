@@ -46,7 +46,7 @@
   "camere": {
     "titolo": "Rooms and prices",
     "lato": "Breakfast included. Prices per person per night.",
-    "posti": "{n} places",
+    "posti": "{n} places in total",
     "postiCamera": "{min} to {max} people",
     "prezzo": "{prezzo} per person per night",
     "prenota": "Book this room",
@@ -276,5 +276,9 @@
     "prec": "Previous photo",
     "succ": "Next photo",
     "foto": "Photo {n} of {tot}"
+  },
+  "popup": {
+    "chiudi": "Close",
+    "ok": "Got it"
   }
 }

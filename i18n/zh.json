@@ -22,7 +22,7 @@
     "vai": "打开{lingua}版本"
   },
   "nav": {
-    "arrivare": "交通",
+    "arrivare": "如何到达",
     "camere": "客房",
     "cucina": "餐饮",
     "rifugio": "小屋",
@@ -46,7 +46,7 @@
   "camere": {
     "titolo": "客房和价格",
     "lato": "含早餐。价格按每人每晚计算。",
-    "posti": "{n} 个床位",
+    "posti": "共 {n} 个床位",
     "postiCamera": "{min} 至 {max} 人",
     "prezzo": "每人每晚 {prezzo}",
     "prenota": "预订此客房",
@@ -276,5 +276,9 @@
     "prec": "上一张",
     "succ": "下一张",
     "foto": "第 {n} 张，共 {tot} 张"
+  },
+  "popup": {
+    "chiudi": "关闭",
+    "ok": "知道了"
   }
 }

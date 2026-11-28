@@ -46,7 +46,7 @@
   "camere": {
     "titolo": "客室と料金",
     "lato": "朝食込み。料金は1人1泊あたり。",
-    "posti": "{n} 床",
+    "posti": "合計 {n} 床",
     "postiCamera": "{min}〜{max} 名",
     "prezzo": "1人1泊 {prezzo}",
     "prenota": "この部屋を予約",
@@ -276,5 +276,9 @@
     "prec": "前の写真",
     "succ": "次の写真",
     "foto": "{tot} 枚中 {n} 枚目"
+  },
+  "popup": {
+    "chiudi": "閉じる",
+    "ok": "わかりました"
   }
 }

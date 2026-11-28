@@ -45,7 +45,6 @@ export function renderHome(ctx) {
     <div class="wrap grid home-hero__grid">
       <div class="home-hero__text span-5">
         <p class="notice" data-lang-notice hidden></p>
-        <p class="notice" data-season-notice hidden></p>
         <p class="eyebrow">${esc(tipo)} · ${esc(quota)} m · ${esc(R.indirizzo.localita)}</p>
         <h1 id="hero-h">${esc(R.nome)}</h1>
         <p class="home-hero__lead">${esc(L(ctx, LD.descrizione))}</p>
@@ -54,10 +53,9 @@ export function renderHome(ctx) {
         <ul class="carousel__track" tabindex="0" aria-label="${esc(t(ctx, 'carosello.etichetta'))}">
           ${slides}
         </ul>
-        <div class="carousel__ctrl">
-          <button type="button" class="carousel__btn" data-step="-1" aria-label="${esc(t(ctx, 'carosello.prec'))}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="carousel__dots">${dots}</div>
-          <button type="button" class="carousel__btn" data-step="1" aria-label="${esc(t(ctx, 'carosello.succ'))}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="carousel__btn carousel__btn--prev" data-step="-1" aria-label="${esc(t(ctx, 'carosello.prec'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="carousel__btn carousel__btn--next" data-step="1" aria-label="${esc(t(ctx, 'carosello.succ'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="carousel__ctrl"><div class="carousel__dots">${dots}</div>
         </div>
       </div>
     </div>
@@ -99,7 +97,7 @@ export function renderHome(ctx) {
         : t(ctx, 'camere.posti', { n: r.capienza });
       const inc = (r.inclusi || []).map((x) => L(ctx, x)).join(', ');
       return `<article class="room">
-            <div class="room__media">${img.tag(r.foto[0].file, { alt: L(ctx, r.foto[0].alt), sizes: '(min-width: 1024px) 320px, 100vw', lazy: true })}</div>
+            <div class="room__media">${img.tag(r.foto[0].file, { alt: L(ctx, r.foto[0].alt), sizes: '(min-width: 1024px) 480px, 100vw', lazy: true })}</div>
             <div class="room__body">
               <h3>${esc(L(ctx, r.nome))}</h3>
               <p class="room__facts">${esc(facts)}</p>
@@ -118,10 +116,10 @@ export function renderHome(ctx) {
         <p>${esc(L(ctx, LD.camereDescrizione))} ${esc(t(ctx, 'camere.lato'))}</p>
       </div>
       <div class="grid grid--top">
-        <div class="rooms span-8">
+        <div class="rooms span-9">
           ${cards}
         </div>
-        ${rules ? `<aside class="card span-4 start-9" aria-labelledby="regole-h"><h3 id="regole-h">${esc(t(ctx, 'regole.titolo'))}</h3><ul class="rules">${rules}</ul></aside>` : ''}
+        ${rules ? `<aside class="card span-3 start-10" aria-labelledby="regole-h"><h3 id="regole-h">${esc(t(ctx, 'regole.titolo'))}</h3><ul class="rules">${rules}</ul></aside>` : ''}
       </div>
     </div>
   </section>`;
@@ -149,7 +147,7 @@ export function renderHome(ctx) {
       .map((k) => `<dt>${esc(t(ctx, `prenota.pasti.${k}`))}</dt><dd>${cfg.ristorazione[k].fasce.map((f) => esc(f.ora)).join(' · ')}</dd>`).join('');
     const tv = cfg.ristorazione.tavoloFuoriOrario;
     const table = tv.attivo ? `<dt>${esc(t(ctx, 'cucina.tavolo'))}</dt><dd>${tv.fasce.map(esc).join(' · ')}</dd>` : '';
-    const [p1, p2] = LD.foto.cucina;
+    const [p1] = LD.foto.cucina;
     cucina = `<section class="block" id="cucina" aria-labelledby="cucina-h">
     <div class="wrap">
       <div class="block__head">
@@ -157,15 +155,12 @@ export function renderHome(ctx) {
         <p>${esc(L(ctx, LD.cucina.descrizione))}</p>
       </div>
       <div class="grid grid--top">
-        <div class="span-6 stack">
-          ${menuOn ? `<div class="card"><h3>${esc(t(ctx, 'cucina.menu'))}</h3><p class="card__note">${esc(t(ctx, 'cucina.lato'))}</p><ul class="rows">${rows}</ul></div>` : ''}
+        ${menuOn ? `<div class="card span-4"><h3>${esc(t(ctx, 'cucina.menu'))}</h3><p class="card__note">${esc(t(ctx, 'cucina.lato'))}</p><ul class="rows">${rows}</ul></div>` : ''}
+        <div class="span-4 stack${menuOn ? '' : ' span-6'}">
           <div class="card"><h3>${esc(t(ctx, 'cucina.orari'))}</h3><dl class="hours">${meals}${table}</dl></div>
           <div class="btn-group"><a class="btn btn--primary" href="${book}?tipo=pasto">${esc(t(ctx, 'cucina.prenota'))}${arrow}</a></div>
         </div>
-        <div class="span-6 photo-pair">
-          <figure class="photo r-45">${img.tag(p1.file, { alt: L(ctx, p1.alt), sizes: '(min-width: 1024px) 480px, 70vw', lazy: true })}</figure>
-          <figure class="photo r-45">${img.tag(p2.file, { alt: L(ctx, p2.alt), sizes: '(min-width: 1024px) 480px, 70vw', lazy: true })}</figure>
-        </div>
+        <figure class="photo r-45 span-4">${img.tag(p1.file, { alt: L(ctx, p1.alt), sizes: '(min-width: 1024px) 480px, 100vw', lazy: true })}</figure>
       </div>
     </div>
   </section>`;
@@ -209,6 +204,20 @@ export function renderHome(ctx) {
   </div>
 </footer>`;
 
+  // --- Pop-up (fuori stagione, sempre o tra due date): si configura in config.popup
+  const PU = cfg.popup;
+  const nextOpen = cfg.stagioni.map((x) => x.dal).sort();
+  const popup = PU && PU.attivo ? `<dialog class="popup" id="popup" aria-labelledby="popup-h" data-popup="${esc(JSON.stringify({ id: PU.id, quando: PU.quando, dal: PU.dal, al: PU.al, riapertura: PU.mostraRiapertura, aperture: nextOpen }))}">
+  <button type="button" class="popup__close" data-popup-close aria-label="${esc(t(ctx, 'popup.chiudi'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <h2 id="popup-h">${esc(L(ctx, PU.titolo))}</h2>
+  <p>${esc(L(ctx, PU.testo))}</p>
+  <p class="popup__reopen" data-popup-reopen hidden></p>
+  <div class="btn-group">
+    <button type="button" class="btn btn--primary" data-popup-close>${esc(t(ctx, 'popup.ok'))}</button>
+    ${PU.link ? `<a class="btn btn--secondary" href="${esc(PU.link.href)}">${esc(L(ctx, PU.link.testo))}</a>` : ''}
+  </div>
+</dialog>` : '';
+
   return `${head(ctx, page)}
 <body class="page-home">
 <!-- Redesign su richiesta del cliente: card e angoli arrotondati, carosello in apertura, sezioni alte quanto il contenuto.
@@ -227,6 +236,7 @@ ${header(ctx, page, nav)}
 </main>
 
 ${footer}
+${popup}
 <nav class="actionbar" aria-label="${esc(t(ctx, 'nav.prenota'))}">
   <a class="btn btn--primary" href="${book}">${esc(t(ctx, 'nav.prenota'))}</a>
 </nav>

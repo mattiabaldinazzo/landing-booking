@@ -17,7 +17,8 @@ Da eseguire prima di ogni consegna e dopo ogni modifica importante. Segna ogni v
 - [ ] Footer: CIN e codice regionale corretti, link alle lingue attive, privacy, crediti foto.
 - [ ] Ogni lingua: testi presenti, nessun campo vuoto, `lang` corretto.
 - [ ] Link WhatsApp con il testo precompilato nella lingua; link del telefono.
-- [ ] Fuori stagione compare l'avviso nell'hero e la prenotazione è chiusa per quelle date.
+- [ ] Pop-up: si apre quando previsto da `popup.quando`, lo sfondo è sfocato, si chiude con la X, "Ho capito", Esc e tocco fuori, e alla visita successiva non torna. Fuori stagione la prenotazione è chiusa per quelle date.
+- [ ] Da ogni voce del menu, su telefono e su desktop: si vede solo quella sezione, il titolo non finisce sotto la testata.
 - [ ] Lighthouse (Chrome, mobile) su landing e prenotazione: almeno 95 in tutte le categorie.
 - [ ] Navigazione solo da tastiera: si vede sempre dove si trova il fuoco; il primo Tab mostra "Vai al contenuto".
 - [ ] Rete lenta: DevTools > Rete > "3G lento": la pagina si legge in pochi secondi, le foto arrivano dopo.

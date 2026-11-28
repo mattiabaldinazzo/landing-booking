@@ -22,7 +22,7 @@
     "vai": "Ouvrir en {lingua}"
   },
   "nav": {
-    "arrivare": "Accès",
+    "arrivare": "Comment venir",
     "camere": "Chambres",
     "cucina": "Cuisine",
     "rifugio": "Refuge",
@@ -46,7 +46,7 @@
   "camere": {
     "titolo": "Chambres et prix",
     "lato": "Petit-déjeuner inclus. Prix par personne et par nuit.",
-    "posti": "{n} places",
+    "posti": "{n} places au total",
     "postiCamera": "De {min} à {max} personnes",
     "prezzo": "{prezzo} par personne et par nuit",
     "prenota": "Réserver cette chambre",
@@ -276,5 +276,9 @@
     "prec": "Photo précédente",
     "succ": "Photo suivante",
     "foto": "Photo {n} sur {tot}"
+  },
+  "popup": {
+    "chiudi": "Fermer",
+    "ok": "J'ai compris"
   }
 }

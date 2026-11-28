@@ -4,7 +4,7 @@
   - scelta della lingua salvata nel localStorage (sempre dentro try/catch);
   - alla prima visita propone la lingua del browser, se è attiva e diversa da quella della pagina,
     con una riga nella pagina (non copre nulla);
-  - avviso fuori stagione;
+  - pop-up configurabile (es. fuori stagione) con lo sfondo sfocato;
   - carosello di foto della home: scorrimento a dito (scroll-snap), frecce, pallini e frecce della tastiera.
     Niente scorrimento automatico: si muove solo quando lo chiede il visitatore.
 */
@@ -90,26 +90,47 @@ function suggest(data) {
   store('lang', data.lang);
 }
 
-/* ---------------------------------------------------------------- avviso fuori stagione */
+/* ---------------------------------------------------------------- pop-up */
 function todayIn(tz) {
   try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
   catch (e) { return new Date().toISOString().slice(0, 10); }
 }
 
-function season(data) {
-  const el = document.querySelector('[data-season-notice]');
-  if (!el || !data) return;
+/*
+  Pop-up al centro con lo sfondo sfocato (<dialog> nativo: Esc lo chiude e il fuoco resta dentro).
+  Si apre se "quando" lo prevede e se il visitatore non l'ha già chiuso (ricordato per id nel localStorage).
+  Si chiude con la X, con il pulsante, con Esc o con un tocco fuori dal riquadro.
+*/
+function popup(data) {
+  const dlg = document.getElementById('popup');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  let cfg;
+  try { cfg = JSON.parse(dlg.dataset.popup); } catch (e) { return; }
+  const key = `popup:${cfg.id}`;
+  if (read(key)) return;
   const today = todayIn('Europe/Rome');
-  if (data.seasons.some((s) => today >= s.dal && today <= s.al)) return;
-  const next = data.seasons.map((s) => s.dal).filter((d) => d > today).sort()[0];
-  let text = data.offSeason;
-  if (next) {
+  const seasons = (data && data.seasons) || [];
+  const inSeason = seasons.some((s) => today >= s.dal && today <= s.al);
+  const show = cfg.quando === 'sempre' || (cfg.quando === 'fuori_stagione' && !inSeason) || (cfg.quando === 'date' && today >= cfg.dal && today <= cfg.al);
+  if (!show) return;
+  const reopen = dlg.querySelector('[data-popup-reopen]');
+  const next = (cfg.aperture || []).filter((d) => d > today).sort()[0];
+  if (cfg.riapertura && next && reopen && data) {
     const [y, m, d] = next.split('-').map(Number);
     const when = new Intl.DateTimeFormat(data.locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
-    text += ' ' + data.reopen.replace('{data}', when);
+    reopen.textContent = data.reopen.replace('{data}', when);
+    reopen.hidden = false;
   }
-  el.textContent = text;
-  el.hidden = false;
+  const close = () => { store(key, '1'); dlg.close(); };
+  dlg.querySelectorAll('[data-popup-close]').forEach((b) => b.addEventListener('click', close));
+  dlg.addEventListener('cancel', () => store(key, '1'));
+  // tocco sullo sfondo sfocato (fuori dal riquadro)
+  dlg.addEventListener('click', (e) => {
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  });
+  dlg.showModal();
+  dlg.querySelector('.btn--primary')?.focus();
 }
 
 /* ---------------------------------------------------------------- carosello */
@@ -120,7 +141,7 @@ function carousels() {
     const dots = [...root.querySelectorAll('.carousel__dot')];
     const prev = root.querySelector('[data-step="-1"]');
     const next = root.querySelector('[data-step="1"]');
-    if (slides.length < 2) { root.querySelector('.carousel__ctrl')?.remove(); return; }
+    if (slides.length < 2) { root.querySelectorAll('.carousel__ctrl, .carousel__btn').forEach((x) => x.remove()); return; }
     let current = 0;
     const go = (i) => {
       const n = Math.max(0, Math.min(slides.length - 1, i));
@@ -156,7 +177,7 @@ function carousels() {
 picker();
 rememberChoice();
 const data = readData();
-season(data);
 suggest(data);
 carousels();
+popup(data);
 html.dataset.siteReady = '';

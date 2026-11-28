@@ -46,7 +46,7 @@
   "camere": {
     "titolo": "Zimmer und Preise",
     "lato": "Frühstück inklusive. Preise pro Person und Nacht.",
-    "posti": "{n} Plätze",
+    "posti": "{n} Plätze insgesamt",
     "postiCamera": "{min} bis {max} Personen",
     "prezzo": "{prezzo} pro Person und Nacht",
     "prenota": "Dieses Zimmer buchen",
@@ -276,5 +276,9 @@
     "prec": "Vorheriges Foto",
     "succ": "Nächstes Foto",
     "foto": "Foto {n} von {tot}"
+  },
+  "popup": {
+    "chiudi": "Schließen",
+    "ok": "Verstanden"
   }
 }

@@ -94,7 +94,21 @@ function validate(cfg, opts = {}) {
     if (!isDate(s.al)) fail(`stagioni.${i}.al`, 'data non valida (AAAA-MM-GG)');
     if (isDate(s.dal) && isDate(s.al) && s.al < s.dal) fail(`stagioni.${i}`, 'la fine viene prima dell\'inizio');
   });
-  text('avvisoFuoriStagione', cfg.avvisoFuoriStagione);
+  // pop-up
+  const PU = cfg.popup;
+  if (!PU || typeof PU !== 'object') fail('popup', 'sezione mancante (usa attivo: false per spegnerlo)');
+  else {
+    if (typeof PU.attivo !== 'boolean') fail('popup.attivo', 'true o false');
+    if (!['fuori_stagione', 'sempre', 'date'].includes(PU.quando)) fail('popup.quando', 'valori ammessi: fuori_stagione, sempre, date');
+    if (PU.quando === 'date' && (!isDate(PU.dal) || !isDate(PU.al) || PU.al < PU.dal)) fail('popup.dal', 'con quando "date" servono dal e al validi (AAAA-MM-GG)');
+    if (typeof PU.id !== 'string' || !/^[a-z0-9_-]{1,40}$/i.test(PU.id)) fail('popup.id', 'testo breve senza spazi, es. "inverno-2026"');
+    if (typeof PU.mostraRiapertura !== 'boolean') fail('popup.mostraRiapertura', 'true o false');
+    if (PU.attivo) { text('popup.titolo', PU.titolo); text('popup.testo', PU.testo); }
+    if (PU.link != null) {
+      if (typeof PU.link.href !== 'string' || !/^(https:\/\/|tel:|mailto:|\/)/.test(PU.link.href)) fail('popup.link.href', 'deve iniziare con https://, tel:, mailto: oppure /');
+      text('popup.link.testo', PU.link.testo);
+    }
+  }
 
   // api
   const apiUrl = (v) => v === '' || /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(v);
@@ -233,7 +247,7 @@ function validate(cfg, opts = {}) {
   ['arrivo', 'prenota'].forEach((k) => photo(`landing.foto.${k}`, F[k]));
   if (!Array.isArray(F.galleria) || F.galleria.length < 3 || F.galleria.length > 8) fail('landing.foto.galleria', 'servono da 3 a 8 foto per il carosello');
   else F.galleria.forEach((f, i) => photo(`landing.foto.galleria.${i}`, f));
-  if (!Array.isArray(F.cucina) || F.cucina.length !== 2) fail('landing.foto.cucina', 'servono esattamente 2 foto');
+  if (!Array.isArray(F.cucina) || F.cucina.length !== 1) fail('landing.foto.cucina', 'serve esattamente 1 foto');
   else F.cucina.forEach((f, i) => photo(`landing.foto.cucina.${i}`, f));
   if (!Array.isArray(F.rifugio) || F.rifugio.length !== 2) fail('landing.foto.rifugio', 'servono esattamente 2 foto');
   else F.rifugio.forEach((f, i) => photo(`landing.foto.rifugio.${i}`, f));

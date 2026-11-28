@@ -235,7 +235,8 @@ Poi in "Esegui il deployment" > "Gestisci deployment": per ciascuna delle due di
 2. Apri `config/rifugio.config.js` e cambia ogni valore. Ogni campo è commentato. I campi principali:
    - `rifugio`: nome, tipo, indirizzo, quota, coordinate, CIN e codice regionale (obbligatori con il modulo camere), telefono, mail del gestore, numero WhatsApp.
    - `lingue`: `it` ed `en` sono obbligatorie; aggiungi `de`, `fr`, `es`, `zh`, `ja` se servono.
-   - `stagioni` e `avvisoFuoriStagione`.
+   - `stagioni`: periodi di apertura.
+   - `popup`: il pop-up al centro dello schermo con lo sfondo sfocato. `attivo: true/false` lo accende o lo spegne; `quando` vale `fuori_stagione` (si apre solo fuori dalle stagioni), `sempre` oppure `date` (tra `dal` e `al`); `titolo` e `testo` per lingua; `mostraRiapertura` aggiunge "Riapriamo il ..."; `link` aggiunge un secondo pulsante (es. `tel:`). Il visitatore lo chiude con la X, con "Ho capito", con Esc o toccando fuori, e non lo rivede. Se cambi il messaggio, cambia anche `id` (es. da `inverno-2026` a `inverno-2027`): così lo rivede anche chi aveva chiuso quello vecchio.
    - `moduli`: camere (`interno`, `redirect_cai`, `off`), ristorazione, extra, disponibilità visibile, stima del prezzo, conferma `automatica` o `manuale`, lista d'attesa.
    - `camere`, `extra`, `ristorazione`: prezzi, capienze, fasce orarie, promozioni.
    - `privacy`: titolare, sede, partita IVA, giorni di conservazione.

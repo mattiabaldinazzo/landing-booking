@@ -49,10 +49,28 @@ module.exports = {
     { dal: '2026-12-20', al: '2027-04-06' },
     { dal: '2027-06-12', al: '2027-09-26' }
   ],
-  avvisoFuoriStagione: {
-    it: 'Il rifugio è chiuso. Il locale invernale resta aperto: 8 posti con coperte, sempre accessibile.',
-    en: 'The hut is closed. The winter room stays open: 8 places with blankets, always accessible.',
-    de: 'Die Hütte ist geschlossen. Der Winterraum bleibt offen: 8 Plätze mit Decken, immer zugänglich.'
+  /*
+    Pop-up al centro dello schermo (sfondo sfocato), che il visitatore chiude con un tocco.
+    attivo: true/false per accenderlo o spegnerlo.
+    quando: "fuori_stagione" (solo quando oggi è fuori dalle stagioni), "sempre", oppure "date" (tra dal e al).
+    id: cambialo quando cambi il messaggio, così lo rivede anche chi aveva già chiuso quello vecchio.
+    mostraRiapertura: aggiunge "Riapriamo il ..." con la prossima data di apertura.
+    link: pulsante facoltativo (es. una pagina o un numero), null per nessun pulsante.
+  */
+  popup: {
+    attivo: true,
+    quando: 'fuori_stagione',
+    dal: null,
+    al: null,
+    id: 'inverno-2026',
+    titolo: { it: 'Il rifugio è chiuso', en: 'The hut is closed', de: 'Die Hütte ist geschlossen' },
+    testo: {
+      it: 'Il locale invernale resta aperto: 8 posti con coperte, sempre accessibile.',
+      en: 'The winter room stays open: 8 places with blankets, always accessible.',
+      de: 'Der Winterraum bleibt offen: 8 Plätze mit Decken, immer zugänglich.'
+    },
+    mostraRiapertura: true,
+    link: null // es. { testo: { it: 'Chiamaci', en: 'Call us', de: 'Ruf uns an' }, href: 'tel:+390000000000' }
   },
 
   // URL delle due Web App di Apps Script (vedi README, passo 3). Vuoti = demo con API simulata.
@@ -281,8 +299,7 @@ module.exports = {
       ],
       arrivo: { file: 'sentiero-prati.jpg', alt: { it: 'Sentiero tra i prati verso le baite sotto una parete di roccia', en: 'Trail through meadows towards the huts below a rock face', de: 'Weg durch Wiesen zu den Hütten unter einer Felswand' } },
       cucina: [
-        { file: 'canederli.jpg', alt: { it: 'Canederli con funghi di bosco su un piatto bianco', en: 'Bread dumplings with forest mushrooms on a white plate', de: 'Knödel mit Waldpilzen auf weißem Teller' } },
-        { file: 'kaiserschmarrn.jpg', alt: { it: 'Kaiserschmarrn con frutti rossi e composta di mele', en: 'Kaiserschmarrn with red berries and apple sauce', de: 'Kaiserschmarrn mit roten Beeren und Apfelmus' } }
+        { file: 'canederli.jpg', alt: { it: 'Canederli con funghi di bosco su un piatto bianco', en: 'Bread dumplings with forest mushrooms on a white plate', de: 'Knödel mit Waldpilzen auf weißem Teller' } }
       ],
       rifugio: [
         { file: 'stube.jpg', alt: { it: 'Stube in legno con tavoli, sedie intagliate e finestre con tende rosse', en: 'Wooden parlour with tables, carved chairs and red-curtained windows', de: 'Holzstube mit Tischen, geschnitzten Stühlen und roten Vorhängen' } },
