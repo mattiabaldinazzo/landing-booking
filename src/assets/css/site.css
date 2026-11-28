@@ -50,7 +50,22 @@
 
 /* camere: titolo come prima cella a sinistra, poi le tipologie, tutte alte uguali */
 .rooms { align-items: stretch; }
-@media (max-width: 639px) { #camere { --hm: 3; } .rooms > .tile { grid-column: 1 / -1; } }
+@media (max-width: 639px) {
+  #camere { --hm: 2; }
+  .rooms { display: flex; flex-direction: column; gap: var(--s-6); }
+  .rooms > * { width: 100%; min-width: 0; }
+  /* camere su telefono: foto quadrata a sinistra, testo a destra */
+  .rooms > .tile { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-2); }
+  .rooms > .tile > .tile__media { grid-row: 1 / span 4; aspect-ratio: 1; align-self: start; }
+  .rooms > .tile > :not(.tile__media) { grid-column: 2; margin-top: 0; }
+  .rooms > .tile > p:not(.tile__facts) { display: none; }
+  .rooms .link--arrow { white-space: normal; }
+  /* come arrivare: indirizzo e link affiancati, orari a tutta larghezza */
+  #arrivare .visit__col.stack-4 { display: flex; justify-content: space-between; align-items: start; gap: var(--s-4); }
+  #arrivare .visit__col.stack-4 > * { margin: 0; }
+  #arrivare .hours { grid-template-columns: 1fr auto; }
+  #arrivare .hours dd { text-align: right; }
+}
 .rooms__head { display: grid; gap: var(--s-4); align-content: start; }
 .rooms__head > p:not(.t-label) { color: var(--ink); }
 .rooms__head .t-label { margin-top: var(--s-3); }

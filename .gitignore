@@ -8,3 +8,4 @@ apps-script/.clasp.json
 .clasprc.json
 *.log
 .DS_Store
+check-site/
